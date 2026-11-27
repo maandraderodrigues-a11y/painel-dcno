@@ -1,0 +1,764 @@
+[
+ {
+  "categoria": "SIGCON",
+  "pasta": "Perfil de Usuário",
+  "titulo": "Meu usuário não tem perfil para cadastrar proposta. Como resolver?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076317-meu-usu%C3%A1rio-n%C3%A3o-tem-perfil-para-cadastrar-proposta-como-resolver-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Perfil de Usuário",
+  "titulo": "Quais são os perfis do sistema e o que cada um faz?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076323-quais-s%C3%A3o-os-perfis-do-sistema-e-o-que-cada-um-faz-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Perfil de Usuário",
+  "titulo": "Como liberar perfil para o usuário?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076329-como-liberar-perfil-para-o-usu%C3%A1rio-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Acesso ao Sistema Sigcon-Saída",
+  "titulo": "Nunca acessei o Sigcon-Saída. Como realizar o cadastro no sistema?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076330-nunca-acessei-o-sigcon-sa%C3%ADda-como-realizar-o-cadastro-no-sistema-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Acesso ao Sistema Sigcon-Saída",
+  "titulo": "É possível acessar o Sigcon-Saída sem realizar o cadastro no sistema?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076331-%C3%A9-poss%C3%ADvel-acessar-o-sigcon-sa%C3%ADda-sem-realizar-o-cadastro-no-sistema-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Acesso ao Sistema Sigcon-Saída",
+  "titulo": "Esqueci minha senha. Como recuperar?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076332-esqueci-minha-senha-como-recuperar-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Acesso ao Sistema Sigcon-Saída",
+  "titulo": "Como trocar a senha?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076333-como-trocar-a-senha-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Acesso ao Sistema Sigcon-Saída",
+  "titulo": "Meu usuário foi revogado. Como recuperar?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076344-meu-usu%C3%A1rio-foi-revogado-como-recuperar-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Acesso ao Sistema Sigcon-Saída",
+  "titulo": "Estou tentando cadastrar uma proposta/registro/relatório de atividades e não estou conseguindo. O que pode estar acontecendo?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076345-estou-tentando-cadastrar-uma-proposta-registro-relat%C3%B3rio-de-atividades-e-n%C3%A3o-estou-conseguindo-o-que"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Checklist",
+  "titulo": "O que é o Checklist e como preencher?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076479-o-que-%C3%A9-o-checklist-e-como-preencher-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Checklist",
+  "titulo": "Onde verificar quais os documentos obrigatórios para o checklist?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076485-onde-verificar-quais-os-documentos-obrigat%C3%B3rios-para-o-checklist-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Checklist",
+  "titulo": "Em relação ao checklist do MROSC no CAGEC, quando o certificado emitido pelo sistema consta \"SIM\" para os documentos enviados é possível considerá-los aprovados, sem necessidade de revisão?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076486-em-relac%C3%A3o-ao-checklist-do-mrosc-no-cagec-quando-o-certificado-emitido-pelo-sistema-consta-sim-par"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Documentos Anexados",
+  "titulo": "Onde anexar os documentos no sistema?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076431-onde-anexar-os-documentos-no-sistema-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Documentos Anexados",
+  "titulo": "Onde encontro os documentos padrões para preenchimento?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076437-onde-encontro-os-documentos-padr%C3%B5es-para-preenchimento-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Documentos Anexados",
+  "titulo": "Como assinar os documentos?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076443-como-assinar-os-documentos-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Documentos Anexados",
+  "titulo": "Caso a solicitação tenha sido devolvida, ele pode anexar outro arquivo. Caso ela tenha sido aprovada/reprovada, é preciso criar uma nova solicitação.",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076466-caso-a-solicitac%C3%A3o-tenha-sido-devolvida-ele-pode-anexar-outro-arquivo-caso-ela-tenha-sido-aprovada-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Documentos Anexados",
+  "titulo": "No módulo de execução, os documentos anexados aos registros/relatórios vão para a relação de documentos anexados?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076467-no-m%C3%B3dulo-de-execuc%C3%A3o-os-documentos-anexados-aos-registros-relat%C3%B3rios-v%C3%A3o-para-a-relac%C3%A3o-de-document"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Documentos Anexados",
+  "titulo": "No módulo de execução, terminei o preenchimento dos registros/relatórios e eles não foram para os documentos anexados. O que fazer?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076473-no-m%C3%B3dulo-de-execuc%C3%A3o-terminei-o-preenchimento-dos-registros-relat%C3%B3rios-e-eles-n%C3%A3o-foram-para-os-doc"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Proposta de Plano de Trabalho",
+  "titulo": "O que é a Proposta de Plano de Trabalho?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076497-o-que-%C3%A9-a-proposta-de-plano-de-trabalho-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Proposta de Plano de Trabalho",
+  "titulo": "Como gerar uma Proposta?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076513-como-gerar-uma-proposta-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Proposta de Plano de Trabalho",
+  "titulo": "Como verificar qual o status e o fluxo da Proposta?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076514-como-verificar-qual-o-status-e-o-fluxo-da-proposta-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Proposta de Plano de Trabalho",
+  "titulo": "Qual título devo utilizar na minha Proposta?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076520-qual-t%C3%ADtulo-devo-utilizar-na-minha-proposta-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Plano de Trabalho",
+  "titulo": "O que é o Plano de Trabalho?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076521-o-que-%C3%A9-o-plano-de-trabalho-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Plano de Trabalho",
+  "titulo": "O que o Plano de Trabalho deve conter?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076522-o-que-o-plano-de-trabalho-deve-conter-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Plano de Trabalho",
+  "titulo": "Como alterar o Plano de trabalho?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076523-como-alterar-o-plano-de-trabalho-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Plano de Trabalho",
+  "titulo": "A Proposta de Plano de trabalho deve trazer valores exatos?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076529-a-proposta-de-plano-de-trabalho-deve-trazer-valores-exatos-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Celebração de Convênios e Parcerias MROSC",
+  "titulo": "Qual o prazo mínimo de existência da entidade para a celebração de Parcerias MROSC?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076540-qual-o-prazo-m%C3%ADnimo-de-exist%C3%AAncia-da-entidade-para-a-celebrac%C3%A3o-de-parcerias-mrosc-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Celebração de Convênios e Parcerias MROSC",
+  "titulo": "Como é feita a celebração de Parcerias MROSC sem vínculo com Emendas Parlamentares?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076541-como-%C3%A9-feita-a-celebrac%C3%A3o-de-parcerias-mrosc-sem-v%C3%ADnculo-com-emendas-parlamentares-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Celebração de Convênios e Parcerias MROSC",
+  "titulo": "Para a celebração da Parceria MROSC, a instituição deve estar inscrita no CADIN?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076542-para-a-celebrac%C3%A3o-da-parceria-mrosc-a-instituic%C3%A3o-deve-estar-inscrita-no-cadin-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Celebração de Convênios e Parcerias MROSC",
+  "titulo": "É necessário apresentar certificações, como CEBAS (Certificação de Entidades Beneficentes de Assistência Social) ou outras, para celebrar parcerias?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076543-%C3%A9-necess%C3%A1rio-apresentar-certificac%C3%B5es-como-cebas-certificac%C3%A3o-de-entidades-beneficentes-de-assist%C3%AAn"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Celebração de Convênios e Parcerias MROSC",
+  "titulo": "Podemos custear com o recurso do convênio/parceria um profissional para cuidar das finanças (prestação de contas) e outro para limpeza?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076554-podemos-custear-com-o-recurso-do-conv%C3%AAnio-parceria-um-profissional-para-cuidar-das-financas-prestac%C3%A3"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Celebração de Convênios e Parcerias MROSC",
+  "titulo": "Qual tipo de conta bancária deve ser aberta?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076555-qual-tipo-de-conta-banc%C3%A1ria-deve-ser-aberta-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Celebração de Convênios e Parcerias MROSC",
+  "titulo": "Quais os requisitos para celebração?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076556-quais-os-requisitos-para-celebrac%C3%A3o-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Celebração de Convênios e Parcerias MROSC",
+  "titulo": "Ter a qualificação de OSCIP Estadual é um requisito para a celebração de termo de fomento ou termo de colaboração?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076557-ter-a-qualificac%C3%A3o-de-oscip-estadual-%C3%A9-um-requisito-para-a-celebrac%C3%A3o-de-termo-de-fomento-ou-termo-de"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Celebração de Convênios e Parcerias MROSC",
+  "titulo": "Não, basta que a entidade seja juridicamente constituída enquanto entidade privada sem fins lucrativos, sociedades cooperativas previstas na Lei Federal nº 9.867/99 ou organizações religiosas.",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076563-n%C3%A3o-basta-que-a-entidade-seja-juridicamente-constitu%C3%ADda-enquanto-entidade-privada-sem-fins-lucrativo"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Celebração de Convênios e Parcerias MROSC",
+  "titulo": "Quais as regras devem ser seguidas no caso de parcerias que envolvam obras em imóveis?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076564-quais-as-regras-devem-ser-seguidas-no-caso-de-parcerias-que-envolvam-obras-em-im%C3%B3veis-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Execução dos Instrumentos",
+  "titulo": "Os recursos recebidos devem ser aplicados em conta poupança?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076575-os-recursos-recebidos-devem-ser-aplicados-em-conta-poupanca-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Execução dos Instrumentos",
+  "titulo": "Onde é possível reportar denúncias sobre a irregularidade de determinado instrumento?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076576-onde-%C3%A9-poss%C3%ADvel-reportar-den%C3%BAncias-sobre-a-irregularidade-de-determinado-instrumento-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Execução dos Instrumentos",
+  "titulo": "É possível a contratação de serviços que não estão diretamente ligados com o objetivo fim da parceria como, por exemplo, recepcionistas e estagiários?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076582-%C3%A9-poss%C3%ADvel-a-contratac%C3%A3o-de-servicos-que-n%C3%A3o-est%C3%A3o-diretamente-ligados-com-o-objetivo-fim-da-parceria"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Execução dos Instrumentos",
+  "titulo": "O que ocorre quando o prazo limite de 10 anos da parceria acaba?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076588-o-que-ocorre-quando-o-prazo-limite-de-10-anos-da-parceria-acaba-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Execução dos Instrumentos",
+  "titulo": "Terminei o cadastro, mas não consigo assinar (modal não aparece). O que pode estar acontecendo?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076589-terminei-o-cadastro-mas-n%C3%A3o-consigo-assinar-modal-n%C3%A3o-aparece-o-que-pode-estar-acontecendo-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Execução dos Instrumentos",
+  "titulo": "Existem perfis diferenciados para o cadastro do processo de contratação/aquisição, físico, financeiro e do Relatório de Atividades?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076600-existem-perfis-diferenciados-para-o-cadastro-do-processo-de-contratac%C3%A3o-aquisic%C3%A3o-f%C3%ADsico-financeiro"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Registros de Execução",
+  "titulo": "Existe algum tutorial ou passo a passo para começar a cadastrar os registros?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076601--existe-algum-tutorial-ou-passo-a-passo-para-comecar-a-cadastrar-os-registros-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Registros de Execução",
+  "titulo": "É sugerida alguma forma de organização para que os registros não se acumulem?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076657-%C3%A9-sugerida-alguma-forma-de-organizac%C3%A3o-para-que-os-registros-n%C3%A3o-se-acumulem-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Registros de Execução",
+  "titulo": "Qual prazo eu tenho para encaminhar os registros de execução?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076658-qual-prazo-eu-tenho-para-encaminhar-os-registros-de-execuc%C3%A3o-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Registros de Execução",
+  "titulo": "Posso editar os registros de execução?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076659-posso-editar-os-registros-de-execuc%C3%A3o-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Registros de Execução",
+  "titulo": "Posso encaminhar um registro para o Estado sem a assinatura do Responsável Legal da instituição?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076660-posso-encaminhar-um-registro-para-o-estado-sem-a-assinatura-do-respons%C3%A1vel-legal-da-instituic%C3%A3o-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Registros de Execução",
+  "titulo": "Posso efetuar os registros de um instrumento encerrado?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076664-posso-efetuar-os-registros-de-um-instrumento-encerrado-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Registros de Execução",
+  "titulo": "Posso registrar um registro de execução física ou um registro de execução financeira antes de um processo de contratação?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076667-posso-registrar-um-registro-de-execuc%C3%A3o-f%C3%ADsica-ou-um-registro-de-execuc%C3%A3o-financeira-antes-de-um-proc"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Registros de Execução",
+  "titulo": "Em quais tipos de registros físicos a vinculação a um processo de contratação/aquisição NÃO é obrigatória?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076673-em-quais-tipos-de-registros-f%C3%ADsicos-a-vinculac%C3%A3o-a-um-processo-de-contratac%C3%A3o-aquisic%C3%A3o-n%C3%A3o-%C3%A9-obrigat"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Registros de Execução",
+  "titulo": "É sempre obrigatório vincular registro físico a uma meta?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076744-%C3%A9-sempre-obrigat%C3%B3rio-vincular-registro-f%C3%ADsico-a-uma-meta-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Registros de Execução",
+  "titulo": "Não aparecem registros físicos para eu vincular ao registro financeiro. O que pode ter acontecido?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076745-n%C3%A3o-aparecem-registros-f%C3%ADsicos-para-eu-vincular-ao-registro-financeiro-o-que-pode-ter-acontecido-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Registros de Execução",
+  "titulo": "Estava cadastrando um registro, mas ele sumiu. Como recuperar?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076751-estava-cadastrando-um-registro-mas-ele-sumiu-como-recuperar-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Registros de Execução",
+  "titulo": "Realizei um evento que possui vários tipos de aquisições de bens e serviços. Como devo registrar essa execução?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076752-realizei-um-evento-que-possui-v%C3%A1rios-tipos-de-aquisic%C3%B5es-de-bens-e-servicos-como-devo-registrar-essa"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Registros de Execução",
+  "titulo": "Realizei uma viagem que possui vários tipos de serviços contratados (passagem, diárias, etc). Como devo registrar essa execução?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076753-realizei-uma-viagem-que-possui-v%C3%A1rios-tipos-de-servicos-contratados-passagem-di%C3%A1rias-etc-como-de"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Registros de Execução",
+  "titulo": "É obrigatório registrar o cumprimento de finalidade? Como faço este registro?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076759-%C3%A9-obrigat%C3%B3rio-registrar-o-cumprimento-de-finalidade-como-faco-este-registro-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Registros de Execução",
+  "titulo": "Qual a diferença entre o cumprimento de finalidade e a aquisição de um bem ou realização de um serviço?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076760-qual-a-diferenca-entre-o-cumprimento-de-finalidade-e-a-aquisic%C3%A3o-de-um-bem-ou-realizac%C3%A3o-de-um-servic"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Relatório de Atividades",
+  "titulo": "Qual prazo eu tenho para encaminhar o Relatório de Atividades?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076766-qual-prazo-eu-tenho-para-encaminhar-o-relat%C3%B3rio-de-atividades-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Relatório de Atividades",
+  "titulo": "Posso editar o Relatório de Atividades?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076772-posso-editar-o-relat%C3%B3rio-de-atividades-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Relatório de Atividades",
+  "titulo": "Posso encaminhar um Relatório de Atividades para o Estado sem a assinatura do Responsável Legal da instituição?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076778-posso-encaminhar-um-relat%C3%B3rio-de-atividades-para-o-estado-sem-a-assinatura-do-respons%C3%A1vel-legal-da-in"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Relatório de Atividades",
+  "titulo": "Não aparecem registros de execução física para elaborar o Relatório de Atividades. O que pode estar acontecendo?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076784-n%C3%A3o-aparecem-registros-de-execuc%C3%A3o-f%C3%ADsica-para-elaborar-o-relat%C3%B3rio-de-atividades-o-que-pode-estar-a"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Relatório de Atividades",
+  "titulo": "Estava cadastrando um Relatório de Atividades, mas ele sumiu. Como recuperar?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076785-estava-cadastrando-um-relat%C3%B3rio-de-atividades-mas-ele-sumiu-como-recuperar-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Relatório de Atividades",
+  "titulo": "O Relatório de Atividades é o Relatório de Prestação de Contas?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076786-o-relat%C3%B3rio-de-atividades-%C3%A9-o-relat%C3%B3rio-de-prestac%C3%A3o-de-contas-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Relatório Técnico de Monitoramento",
+  "titulo": "Não consigo selecionar um Relatório de Atividades para que eu possa iniciar o Relatório Técnico de Monitoramento. O que pode estar acontecendo?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076792-n%C3%A3o-consigo-selecionar-um-relat%C3%B3rio-de-atividades-para-que-eu-possa-iniciar-o-relat%C3%B3rio-t%C3%A9cnico-de-mo"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Relatório Técnico de Monitoramento",
+  "titulo": "Posso editar o Relatório Técnico de Monitoramento?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076793-posso-editar-o-relat%C3%B3rio-t%C3%A9cnico-de-monitoramento-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Relatório Técnico de Monitoramento",
+  "titulo": "O Relatório Técnico de Monitoramento deve ser elaborado para todos os Relatórios de Atividades encaminhados ao Estado?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076809-o-relat%C3%B3rio-t%C3%A9cnico-de-monitoramento-deve-ser-elaborado-para-todos-os-relat%C3%B3rios-de-atividades-encami"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Relatório Técnico de Monitoramento",
+  "titulo": "Estava cadastrando um Relatório Técnico de Monitoramento, mas ele sumiu. Como recuperar?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076820-estava-cadastrando-um-relat%C3%B3rio-t%C3%A9cnico-de-monitoramento-mas-ele-sumiu-como-recuperar-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Funcionalidades da Pesquisa",
+  "titulo": "Estava cadastrando um registro/relatório e não consigo encontrá-lo para continuar o cadastro. Onde devo ir?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076826-estava-cadastrando-um-registro-relat%C3%B3rio-e-n%C3%A3o-consigo-encontr%C3%A1-lo-para-continuar-o-cadastro-onde-de"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Funcionalidades da Pesquisa",
+  "titulo": "Qual a diferença entre as funções de cancelar e excluir?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076837-qual-a-diferenca-entre-as-func%C3%B5es-de-cancelar-e-excluir-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Funcionalidades da Pesquisa",
+  "titulo": "Onde devo ir para editar um registro/relatório já criado?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076838-onde-devo-ir-para-editar-um-registro-relat%C3%B3rio-j%C3%A1-criado-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Funcionalidades da Pesquisa",
+  "titulo": "Quem pode editar um registro/relatório criado?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076845-quem-pode-editar-um-registro-relat%C3%B3rio-criado-"
+ },
+ {
+  "categoria": "SIGCON",
+  "pasta": "Funcionalidades da Pesquisa",
+  "titulo": "Quem pode editar um registro/relatório criado?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076850-quem-pode-editar-um-registro-relat%C3%B3rio-criado-"
+ },
+ {
+  "categoria": "CAGEC",
+  "pasta": "Acesso ao Cagec",
+  "titulo": "Como cadastro no Cagec?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076346-como-cadastro-no-cagec-"
+ },
+ {
+  "categoria": "CAGEC",
+  "pasta": "Acesso ao Cagec",
+  "titulo": "O que é o Cagec?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076348-o-que-%C3%A9-o-cagec-"
+ },
+ {
+  "categoria": "CAGEC",
+  "pasta": "Acesso ao Cagec",
+  "titulo": "Qual é o prazo de análise dos documentos enviados ao CAGEC para fins de regularidade do cadastro?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076354-qual-%C3%A9-o-prazo-de-an%C3%A1lise-dos-documentos-enviados-ao-cagec-para-fins-de-regularidade-do-cadastro-"
+ },
+ {
+  "categoria": "CAGEC",
+  "pasta": "Acesso ao Cagec",
+  "titulo": "Caso haja mudanças nas normas internas da OSC, eu preciso encaminhar a documentação novamente para análise do Estado?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076355-caso-haja-mudancas-nas-normas-internas-da-osc-eu-preciso-encaminhar-a-documentac%C3%A3o-novamente-para-an"
+ },
+ {
+  "categoria": "CAGEC",
+  "pasta": "Documentos CAGEC",
+  "titulo": "Quando o status da documentação foi indeferido em razão da sua irregularidade, como fazer o reenvio com o novo documento?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076455-quando-o-status-da-documentac%C3%A3o-foi-indeferido-em-raz%C3%A3o-da-sua-irregularidade-como-fazer-o-reenvio-c"
+ },
+ {
+  "categoria": "CAGEC",
+  "pasta": "Documentos CAGEC",
+  "titulo": "Em relação ao checklist do MROSC, quando o certificado emitido pelo sistema consta \"SIM\" para os documentos enviados é possível considerá-los aprovados, sem necessidade de revisão?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076449-em-relac%C3%A3o-ao-checklist-do-mrosc-quando-o-certificado-emitido-pelo-sistema-consta-sim-para-os-docu"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Convênios e Parcerias",
+  "titulo": "O que é um Convênio?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076249-o-que-%C3%A9-um-conv%C3%AAnio-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Convênios e Parcerias",
+  "titulo": "O que é uma Parceria MROSC?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076280-o-que-%C3%A9-uma-parceria-mrosc-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Convênios e Parcerias",
+  "titulo": "Qual a diferença entre Convênios e Parcerias?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076286-qual-a-diferenca-entre-conv%C3%AAnios-e-parcerias-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Convênios e Parcerias",
+  "titulo": "Quais são os passos para estabelecer um Convênio ou Parceria MROSC?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076297-quais-s%C3%A3o-os-passos-para-estabelecer-um-conv%C3%AAnio-ou-parceria-mrosc-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Convênios e Parcerias",
+  "titulo": "O que é um “Instrumento”?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076298-o-que-%C3%A9-um-instrumento-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Convênios e Parcerias",
+  "titulo": "Qual a diferença entre organização da sociedade civil, órgão ou entidade estadual parceiro e interveniente na parceria?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076305-qual-a-diferenca-entre-organizac%C3%A3o-da-sociedade-civil-%C3%B3rg%C3%A3o-ou-entidade-estadual-parceiro-e-interven"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Convênios e Parcerias",
+  "titulo": "Qual a diferença entre Termo de Colaboração e Termo de Fomento?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076306-qual-a-diferenca-entre-termo-de-colaborac%C3%A3o-e-termo-de-fomento-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Emendas Parlamentares",
+  "titulo": "O que são as Emendas Parlamentares Estaduais?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076871-o-que-s%C3%A3o-as-emendas-parlamentares-estaduais-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Emendas Parlamentares",
+  "titulo": "Como ter acesso às Emendas Parlamentares Estaduais?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076877-como-ter-acesso-%C3%A0s-emendas-parlamentares-estaduais-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Emendas Parlamentares",
+  "titulo": "Quais são os tipos de Emendas Parlamentares Estaduais?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076878-quais-s%C3%A3o-os-tipos-de-emendas-parlamentares-estaduais-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Emendas Parlamentares",
+  "titulo": "O que são Emendas Impositivas?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076879-o-que-s%C3%A3o-emendas-impositivas-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Emendas Parlamentares",
+  "titulo": "Em que ano passaram a vigorar as Emendas Parlamentares Impositivas?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076880-em-que-ano-passaram-a-vigorar-as-emendas-parlamentares-impositivas-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Emendas Parlamentares",
+  "titulo": "Qual o valor total anual previsto para as emendas impositivas?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076891-qual-o-valor-total-anual-previsto-para-as-emendas-impositivas-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Emendas Parlamentares",
+  "titulo": "Qual o valor mínimo para indicação por emenda impositiva?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076893-qual-o-valor-m%C3%ADnimo-para-indicac%C3%A3o-por-emenda-impositiva-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Emendas Parlamentares",
+  "titulo": "Quais objetos podem ser financiados com Emendas Parlamentares Estaduais?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076898-quais-objetos-podem-ser-financiados-com-emendas-parlamentares-estaduais-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Emendas Parlamentares",
+  "titulo": "Quem pode ser beneﬁciário das emendas impositivas?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076904-quem-pode-ser-bene-ci%C3%A1rio-das-emendas-impositivas-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Emendas Parlamentares",
+  "titulo": "Quais são os prazos estabelecidos para as emendas impositivas?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076905-quais-s%C3%A3o-os-prazos-estabelecidos-para-as-emendas-impositivas-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Emendas Parlamentares",
+  "titulo": "Quais legislações orientam as Emendas Impositivas?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076911-quais-legislac%C3%B5es-orientam-as-emendas-impositivas-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Emendas Parlamentares",
+  "titulo": "Uma indicação proveniente de emenda impositiva pode perder a obrigatoriedade de execução?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076912-uma-indicac%C3%A3o-proveniente-de-emenda-impositiva-pode-perder-a-obrigatoriedade-de-execuc%C3%A3o-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Informações Gerais",
+  "titulo": "Existem outros tipos de emendas além das Emendas Impositivas?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076918-existem-outros-tipos-de-emendas-al%C3%A9m-das-emendas-impositivas-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Informações Gerais",
+  "titulo": "O que é impedimento de ordem técnica?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076924-o-que-%C3%A9-impedimento-de-ordem-t%C3%A9cnica-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Informações Gerais",
+  "titulo": "O que são despesas de investimento?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076925-o-que-s%C3%A3o-despesas-de-investimento-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Informações Gerais",
+  "titulo": "O que são despesas de custeio?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076926-o-que-s%C3%A3o-despesas-de-custeio-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Informações Gerais",
+  "titulo": "De que forma os recursos podem ser transferidos aos beneﬁciários?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076927-de-que-forma-os-recursos-podem-ser-transferidos-aos-bene-ci%C3%A1rios-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Informações Gerais",
+  "titulo": "O que é uma transferência especial?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076933-o-que-%C3%A9-uma-transfer%C3%AAncia-especial-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Informações Gerais",
+  "titulo": "Quais são as formas de execução de emendas parlamentares?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076934-quais-s%C3%A3o-as-formas-de-execuc%C3%A3o-de-emendas-parlamentares-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Informações Gerais",
+  "titulo": "O que significa um instrumento congênere?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076935-o-que-significa-um-instrumento-cong%C3%AAnere-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Informações Gerais",
+  "titulo": "O que são consórcios públicos?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076936-o-que-s%C3%A3o-cons%C3%B3rcios-p%C3%BAblicos-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Informações Gerais",
+  "titulo": "Quais são os grupos de despesa existentes?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076942-quais-s%C3%A3o-os-grupos-de-despesa-existentes-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Informações Gerais",
+  "titulo": "Quais as hipóteses de impedimento previstas?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076943-quais-as-hip%C3%B3teses-de-impedimento-previstas-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Informações Gerais",
+  "titulo": "Quais objetos podem ser financiados com Emendas Parlamentares Estaduais?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076949-quais-objetos-podem-ser-financiados-com-emendas-parlamentares-estaduais-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Informações Gerais",
+  "titulo": "O que é realocação orçamentária?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076950-o-que-%C3%A9-realocac%C3%A3o-orcament%C3%A1ria-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Informações Gerais",
+  "titulo": "O que é a RCL?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076951-o-que-%C3%A9-a-rcl-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Transferência Especial",
+  "titulo": "Transferências Especiais - Resumo",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076964-transfer%C3%AAncias-especiais-resumo"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Transferência Especial",
+  "titulo": "O que são as Transferências Especiais?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076985-o-que-s%C3%A3o-as-transfer%C3%AAncias-especiais-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Transferência Especial",
+  "titulo": "Quem pode ser beneficiário de uma Transferência Especial?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076986-quem-pode-ser-benefici%C3%A1rio-de-uma-transfer%C3%AAncia-especial-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Transferência Especial",
+  "titulo": "Qual órgão estadual se encarrega das Transferências Especiais?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076987-qual-%C3%B3rg%C3%A3o-estadual-se-encarrega-das-transfer%C3%AAncias-especiais-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Transferência Especial",
+  "titulo": "Qual a documentação necessária para uma Transferência Especial?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076988-qual-a-documentac%C3%A3o-necess%C3%A1ria-para-uma-transfer%C3%AAncia-especial-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Transferência Especial",
+  "titulo": "Em qual conta bancária são depositados os recursos de transferências especiais?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000076989-em-qual-conta-banc%C3%A1ria-s%C3%A3o-depositados-os-recursos-de-transfer%C3%AAncias-especiais-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Transferência Especial",
+  "titulo": "O que é a “regra 70/30” das Transferências Especiais?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000077000-o-que-%C3%A9-a-regra-70-30-das-transfer%C3%AAncias-especiais-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Transferência Especial",
+  "titulo": "Realizei indicações na proporção correta das transferências especiais. Posso realizar mais indicações para o mesmo município?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000077001-realizei-indicac%C3%B5es-na-proporc%C3%A3o-correta-das-transfer%C3%AAncias-especiais-posso-realizar-mais-indicac%C3%B5es"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Transferência Especial",
+  "titulo": "Como saber se minha indicação de Transferência Especial é em investimento ou custeio?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000077002-como-saber-se-minha-indicac%C3%A3o-de-transfer%C3%AAncia-especial-%C3%A9-em-investimento-ou-custeio-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Transferência Especial",
+  "titulo": "Como é definida a divisão entre despesas de capital e despesas correntes na aplicação de transferências especiais?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000077003-como-%C3%A9-definida-a-divis%C3%A3o-entre-despesas-de-capital-e-despesas-correntes-na-aplicac%C3%A3o-de-transfer%C3%AAnci"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Transferência Especial",
+  "titulo": "Quais objetos podem ser executados com um recurso advindo de Transferências Especiais?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000077004-quais-objetos-podem-ser-executados-com-um-recurso-advindo-de-transfer%C3%AAncias-especiais-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Transferência Especial",
+  "titulo": "É necessária a realização de prestação de contas ao Poder Executivo Estadual?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000077010-%C3%A9-necess%C3%A1ria-a-realizac%C3%A3o-de-prestac%C3%A3o-de-contas-ao-poder-executivo-estadual-"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Transferência Especial",
+  "titulo": "Os recursos oriundos de transferências especiais podem ser repassados à Organizações da Sociedade Civil?",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000077011-os-recursos-oriundos-de-transfer%C3%AAncias-especiais-podem-ser-repassados-%C3%A0-organizac%C3%B5es-da-sociedade-civ"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Outras Dúvidas",
+  "titulo": "Escolha entre saneamento e realocação orçamentária",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000077272-escolha-entre-saneamento-e-realocac%C3%A3o-orcament%C3%A1ria"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "Outras Dúvidas",
+  "titulo": "Procedimentos CPP",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000077278-procedimentos-cpp"
+ },
+ {
+  "categoria": "GERAL",
+  "pasta": "FAQ do Portal de Emendas",
+  "titulo": "Acesse os links de Suporte",
+  "link": "https://atendimento.governo.mg.gov.br/support/solutions/articles/157000370214-acesse-os-links-de-suporte"
+ }
+]
