@@ -524,7 +524,7 @@
   }
   .cat-ic {
     width: 52px; height: 52px; border-radius: 14px;
-    background: var(--accent); color: #fff;
+    background: var(--ic-bg, var(--accent)); color: var(--ic-fg, #fff);
     display: flex; align-items: center; justify-content: center;
     box-shadow: var(--shadow-sm);
   }
@@ -532,6 +532,55 @@
   .cat-label { font-size: 13.5px; font-weight: 700; color: var(--ink-primary); }
   .cat-count { font-size: 11px; color: var(--ink-muted); }
   .cat-card.active .cat-count { color: var(--accent-soft-ink); }
+  .cat-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+  /* Suporte: hub com 3 botões grandes + grades por seção */
+  .suporte-hub { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin: 30px 0 10px; }
+  .suporte-hub-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg, 16px);
+    padding: 26px 34px; cursor: pointer; font-family: inherit;
+    transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+    min-width: 150px;
+  }
+  .suporte-hub-btn:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .suporte-hub-ic {
+    width: 68px; height: 68px; border-radius: 18px;
+    background: var(--ic-bg); color: var(--ic-fg);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-sm);
+  }
+  .suporte-hub-label { font-size: 15px; font-weight: 800; color: var(--ink-primary); }
+  .suporte-back-btn {
+    display: inline-flex; align-items: center; gap: 6px; background: none; border: 0;
+    color: var(--accent-soft-ink); font-family: inherit; font-size: 13.5px; font-weight: 700;
+    cursor: pointer; padding: 6px 2px; margin-bottom: 16px;
+  }
+  .suporte-link-card {
+    display: flex; align-items: center; gap: 16px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 18px 20px; max-width: 420px; text-decoration: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .suporte-link-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+  .suporte-link-card .cat-ic { flex-shrink: 0; }
+  .suporte-link-card .link-title { font-size: 14.5px; font-weight: 700; color: var(--ink-primary); margin-bottom: 2px; }
+  .suporte-link-card .link-sub { font-size: 12px; color: var(--ink-muted); }
+
+  /* FAQ oficial (sem senha): agrupada por categoria e pasta */
+  .faq-of-cat { margin-bottom: 22px; }
+  .faq-of-cat-title { font-size: 15px; font-weight: 800; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); }
+  .faq-of-pasta { margin-bottom: 14px; }
+  .faq-of-pasta-title { font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 6px; }
+  .faq-of-link { display: flex; align-items: baseline; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--border); font-size: 13.5px; color: var(--ink-primary); text-decoration: none; }
+  .faq-of-link:last-child { border-bottom: none; }
+  .faq-of-link:hover { color: var(--accent); }
+  .faq-of-link .arrow { flex-shrink: 0; color: var(--ink-muted); }
+
+  @media (max-width: 620px) {
+    .cat-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .suporte-hub-btn { padding: 20px 24px; min-width: 120px; }
+  }
 
   .law-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
   .law-card {
@@ -864,6 +913,7 @@
       <button type="button" class="gt-link" data-gview="dcgc">DCGC</button>
       <button type="button" class="gt-link" data-gview="dcgpt">DCGPT</button>
       <button type="button" class="gt-link" data-gview="dcno">DCNO</button>
+      <button type="button" class="gt-link" data-gview="suporte">Suporte</button>
       <button type="button" class="gt-link" data-gview="sccp">SCCP</button>
     </nav>
   </div>
@@ -983,51 +1033,90 @@
           <p class="org-text">É também quem orienta tecnicamente todas as etapas, da assinatura à prestação de contas, escreve e atualiza os manuais e propõe capacitações para servidores e parceiros. Além disso, apoia a AGE na cobrança de valores quando a prestação de contas aponta dano ao erário e propõe normas, processos e ferramentas para a execução das emendas parlamentares.</p>
           <p class="org-source">Fonte: Decreto nº 49.110, de 10/10/2025 (dispõe sobre a organização da Secretaria de Estado de Governo), Art. 12.</p>
         </div>
+        <div class="placeholder-box">
+          <div class="placeholder-ic">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+          </div>
+          <h2>Conteúdo em construção</h2>
+          <p>O conteúdo de conhecimento da DCNO (legislação, jurisprudência, manuais, modelos, pareceres, chamados, capacitações e perguntas frequentes) está agora na aba Suporte.</p>
+        </div>
+      </div>
 
-        <div class="section">
-          <div class="section-head"><h2 class="section-title">Conteúdo da DCNO</h2></div>
-          <div class="cat-grid">
-            <div class="cat-card org-quick" data-view="legislacao">
-              <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div>
-              <div class="cat-label">Legislação</div>
-              <div class="cat-count">47 normas vigentes</div>
-            </div>
-            <div class="cat-card org-quick" data-view="jurisprudencia">
-              <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 3 7v2a9 9 0 0 0 18 0V7z"/><path d="M12 11v6"/></svg></div>
-              <div class="cat-label">Jurisprudência</div>
-              <div class="cat-count">565 decisões</div>
-            </div>
-            <div class="cat-card org-quick" data-view="placeholder" data-title="Manuais e Cartilhas" data-sub="Manuais oficiais elaborados pela DCNO sobre as legislações de parcerias, conforme o inciso III do art. 12.">
+      <!-- VIEW: SUPORTE -->
+      <div class="view" id="view-suporte">
+        <div class="page-head">
+          <span class="page-eyebrow">Suporte</span>
+          <h1 class="page-title">Suporte</h1>
+          <p class="page-sub">Normas, sistemas e cadastro: escolha uma área para ver o conteúdo.</p>
+        </div>
+
+        <div class="suporte-hub" id="suporte-hub">
+          <button type="button" class="suporte-hub-btn" data-sub="normatizacao" style="--ic-bg:#E6F1FB; --ic-fg:#0C447C;">
+            <span class="suporte-hub-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7 2 13a3 3 0 0 0 6 0Z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0Z"/></svg></span>
+            <span class="suporte-hub-label">Normatização</span>
+          </button>
+          <button type="button" class="suporte-hub-btn" data-sub="sigcon" style="--ic-bg:#E1F5F5; --ic-fg:#0E6B7C;">
+            <span class="suporte-hub-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/></svg></span>
+            <span class="suporte-hub-label">SIGCON</span>
+          </button>
+          <button type="button" class="suporte-hub-btn" data-sub="cagec" style="--ic-bg:#F0E9FB; --ic-fg:#5B2A86;">
+            <span class="suporte-hub-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><circle cx="12" cy="9.5" r="3"/><path d="M8 17c.5-2 2-3 4-3s3.5 1 4 3"/></svg></span>
+            <span class="suporte-hub-label">CAGEC</span>
+          </button>
+        </div>
+
+        <div id="suporte-normatizacao" style="display:none;">
+          <button type="button" class="suporte-back-btn" data-voltar>← Voltar</button>
+          <div class="cat-grid cat-grid-4">
+            <div class="cat-card org-quick" data-view="legislacao" style="--ic-bg:#E6F1FB; --ic-fg:#0C447C;">
               <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div>
-              <div class="cat-label">Manuais e Cartilhas</div>
-              <div class="cat-count">Em construção</div>
+              <div class="cat-label">Legislação</div>
             </div>
-            <div class="cat-card org-quick" data-view="placeholder" data-title="Modelos e Minutas" data-sub="Minutas padronizadas de convênios, termos e editais de chamamento público.">
+            <div class="cat-card org-quick" data-view="jurisprudencia" style="--ic-bg:#EEEDFE; --ic-fg:#3C3489;">
+              <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 12.5-8 8a2.1 2.1 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg></div>
+              <div class="cat-label">Jurisprudência</div>
+            </div>
+            <div class="cat-card org-quick" data-view="placeholder" data-title="Manuais e Cartilhas" data-sub="Manuais oficiais elaborados pela DCNO sobre as legislações de parcerias, conforme o inciso III do art. 12." style="--ic-bg:#ECECEC; --ic-fg:#595959;">
+              <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2Z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7Z"/></svg></div>
+              <div class="cat-label">Manuais e Cartilhas</div>
+            </div>
+            <div class="cat-card org-quick" data-view="placeholder" data-title="Modelos e Minutas" data-sub="Minutas padronizadas de convênios, termos e editais de chamamento público." style="--ic-bg:#E1F5EE; --ic-fg:#085041;">
               <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
               <div class="cat-label">Modelos e Minutas</div>
-              <div class="cat-count">23 modelos</div>
             </div>
-            <div class="cat-card org-quick" data-view="placeholder" data-title="Pareceres Técnicos" data-sub="Orientações técnicas da DCNO sobre celebração, monitoramento e prestação de contas de parcerias.">
-              <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4"/><path d="M12 17h.01"/></svg></div>
+            <div class="cat-card org-quick" data-view="placeholder" data-title="Pareceres Técnicos" data-sub="Orientações técnicas da DCNO sobre celebração, monitoramento e prestação de contas de parcerias." style="--ic-bg:#FAECE7; --ic-fg:#712B13;">
+              <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6a1 1 0 0 1 1 1v2H8V4a1 1 0 0 1 1-1Z"/><path d="M6 5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2"/><path d="m9 13 2 2 4-4"/></svg></div>
               <div class="cat-label">Pareceres Técnicos</div>
-              <div class="cat-count">112 publicados</div>
             </div>
-            <div class="cat-card org-quick" data-view="chamados">
-              <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <div class="cat-card org-quick" data-view="chamados" style="--ic-bg:#FAEEDA; --ic-fg:#633806;">
+              <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
               <div class="cat-label">Chamados Antigos</div>
-              <div class="cat-count">130 mil chamados</div>
             </div>
-            <div class="cat-card org-quick" data-view="placeholder" data-title="Capacitações" data-sub="Trilhas de capacitação de servidores sobre requisitos e procedimentos de parcerias, conforme o inciso IV do art. 12.">
-              <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div class="cat-card org-quick" data-view="placeholder" data-title="Capacitações" data-sub="Trilhas de capacitação de servidores sobre requisitos e procedimentos de parcerias, conforme o inciso IV do art. 12." style="--ic-bg:#ECECEC; --ic-fg:#595959;">
+              <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/><path d="M22 10v6"/></svg></div>
               <div class="cat-label">Capacitações</div>
-              <div class="cat-count">Em construção</div>
             </div>
-            <div class="cat-card org-quick" data-view="faq">
+            <div class="cat-card org-quick" data-view="faq" style="--ic-bg:#FBEAF0; --ic-fg:#72243E;">
               <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4"/><path d="M12 17h.01"/></svg></div>
               <div class="cat-label">Perguntas Frequentes</div>
-              <div class="cat-count">Baseadas nos chamados reais</div>
             </div>
           </div>
+        </div>
+
+        <div id="suporte-sigcon" style="display:none;">
+          <button type="button" class="suporte-back-btn" data-voltar>← Voltar</button>
+          <a class="suporte-link-card" href="https://manual.sigconsaida.mg.gov.br/" target="_blank" rel="noopener">
+            <div class="cat-ic" style="--ic-bg:#E1F5F5; --ic-fg:#0E6B7C;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div>
+            <div><div class="link-title">Manual do SIGCON-Saída</div><div class="link-sub">manual.sigconsaida.mg.gov.br ↗</div></div>
+          </a>
+        </div>
+
+        <div id="suporte-cagec" style="display:none;">
+          <button type="button" class="suporte-back-btn" data-voltar>← Voltar</button>
+          <a class="suporte-link-card" href="https://manual.portalcagec.mg.gov.br/" target="_blank" rel="noopener">
+            <div class="cat-ic" style="--ic-bg:#F0E9FB; --ic-fg:#5B2A86;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div>
+            <div><div class="link-title">Manual do CAGEC</div><div class="link-sub">manual.portalcagec.mg.gov.br ↗</div></div>
+          </a>
         </div>
       </div>
 
@@ -1189,11 +1278,21 @@
       <!-- VIEW: PERGUNTAS FREQUENTES -->
       <div class="view" id="view-faq">
         <div class="page-head">
-          <span class="page-eyebrow">Conhecimento · Perguntas Frequentes</span>
+          <span class="page-eyebrow">Suporte · Perguntas Frequentes</span>
           <h1 class="page-title">Perguntas Frequentes</h1>
-          <p class="page-sub">Respostas sintetizadas a partir dos padrões mais comuns do histórico de atendimento do SIGCON-Saída (sem nenhum dado de chamado específico) e da legislação aplicável.</p>
+          <p class="page-sub">Base oficial de atendimento, com link direto para cada resposta, e resumos a partir dos padrões mais comuns do histórico de chamados.</p>
         </div>
-        <div class="faq-list" id="faq-real-list"></div>
+
+        <div class="section">
+          <div class="section-head"><h2 class="section-title">Base oficial</h2></div>
+          <p class="law-note" style="text-align:left; margin:-6px 0 14px;">Fonte: página de atendimento do Governo de Minas. Cada pergunta linka direto para a resposta oficial.</p>
+          <div id="faq-oficial"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-head"><h2 class="section-title">Resumos do histórico de atendimento</h2></div>
+          <div class="faq-list" id="faq-real-list"></div>
+        </div>
       </div>
 
       <!-- VIEW: CONTRATOS (Gestão SCCP) -->
@@ -1597,14 +1696,14 @@
     window.scrollTo(0, 0);
   }
 
-  // A qual botão da barra global (Conecta SCCP) cada conteúdo pertence,
-  // conforme o organograma: Gestão SCCP (Contratos/Projetos) é da Superintendência
-  // como um todo; o resto do conteúdo de Conhecimento é atribuição da DCNO.
+  // A qual botão da barra global (Conecta SCCP) cada conteúdo pertence:
+  // Gestão SCCP (Contratos/Projetos) é da Superintendência como um todo;
+  // o resto do conteúdo de Conhecimento mora na aba Suporte.
   const GT_AREA_BY_VIEW = { contratos: 'sccp', projetos: 'sccp' };
-  const GT_AREAS = new Set(['inicio', 'equipe', 'sccp', 'dcno', 'dcgpt', 'dcgc']);
+  const GT_AREAS = new Set(['inicio', 'equipe', 'sccp', 'dcno', 'dcgpt', 'dcgc', 'suporte']);
   function gtAreaFor(name) {
     if (GT_AREAS.has(name)) return name;
-    return GT_AREA_BY_VIEW[name] || 'dcno';
+    return GT_AREA_BY_VIEW[name] || 'suporte';
   }
 
   function syncGtNav(area) {
@@ -1650,6 +1749,23 @@
       wrap.hidden = !abrindo;
       btn.setAttribute('aria-expanded', String(abrindo));
     });
+  });
+
+  // Suporte: hub com 3 áreas (Normatização, SIGCON, CAGEC)
+  const SUPORTE_SUBS = ['normatizacao', 'sigcon', 'cagec'];
+  function mostrarSuporteHub() {
+    document.getElementById('suporte-hub').style.display = 'flex';
+    SUPORTE_SUBS.forEach(s => { document.getElementById('suporte-' + s).style.display = 'none'; });
+  }
+  function mostrarSuporteSub(sub) {
+    document.getElementById('suporte-hub').style.display = 'none';
+    SUPORTE_SUBS.forEach(s => { document.getElementById('suporte-' + s).style.display = (s === sub) ? 'block' : 'none'; });
+  }
+  document.querySelectorAll('.suporte-hub-btn[data-sub]').forEach(btn => {
+    btn.addEventListener('click', () => mostrarSuporteSub(btn.dataset.sub));
+  });
+  document.querySelectorAll('#view-suporte [data-voltar]').forEach(btn => {
+    btn.addEventListener('click', mostrarSuporteHub);
   });
   document.querySelectorAll('.org-quick[data-view]').forEach(card => {
     card.addEventListener('click', () => goToView(card.dataset.view, card));
@@ -2832,6 +2948,33 @@
     if (e.key === 'Enter') tryUnlockProjetos(e.target.value);
   });
 
+  // Perguntas Frequentes oficiais — títulos e links da página de atendimento do Governo de MG,
+  // agrupados por categoria (SIGCON/CAGEC/GERAL) e por pasta (assunto). Sem resposta copiada.
+  let FAQ_OFICIAL = [];
+  fetch('faq_oficial.json').then(r => r.json()).then(data => {
+    FAQ_OFICIAL = data;
+    const CAT_ORDEM = ['SIGCON', 'CAGEC', 'GERAL'];
+    const porCategoria = {};
+    data.forEach(it => { (porCategoria[it.categoria] = porCategoria[it.categoria] || []).push(it); });
+    const box = document.getElementById('faq-oficial');
+    box.innerHTML = CAT_ORDEM.filter(c => porCategoria[c]).map(cat => {
+      const itens = porCategoria[cat];
+      const porPasta = {};
+      itens.forEach(it => { (porPasta[it.pasta] = porPasta[it.pasta] || []).push(it); });
+      const pastas = Object.keys(porPasta);
+      return `<div class="faq-of-cat">
+        <h3 class="faq-of-cat-title">${esc(cat)} <span class="count" style="font-weight:600;">${itens.length}</span></h3>
+        ${pastas.map(p => `
+          <div class="faq-of-pasta">
+            <p class="faq-of-pasta-title">${esc(p)}</p>
+            ${porPasta[p].map(q => `<a class="faq-of-link" href="${esc(q.link)}" target="_blank" rel="noopener"><span class="arrow">↗</span>${esc(q.titulo)}</a>`).join('')}
+          </div>`).join('')}
+      </div>`;
+    }).join('');
+  }).catch(() => {
+    document.getElementById('faq-oficial').textContent = 'Não foi possível carregar faq_oficial.json.';
+  });
+
   // Perguntas Frequentes — sintetizadas a partir dos padrões mais comuns do histórico real
   let FAQ = [];
   fetch('faq.json').then(r => r.json()).then(data => {
@@ -3178,7 +3321,7 @@
 
   function itensSecoes() {
     const out = [];
-    const orgs = ['sccp', 'dcno', 'dcgpt', 'dcgc'];
+    const orgs = ['sccp', 'dcno', 'dcgpt', 'dcgc', 'suporte'];
     orgs.forEach(v => {
       const el = document.getElementById('view-' + v);
       if (!el) return;
@@ -3197,7 +3340,7 @@
       const chave = v + '|' + t;
       if (vistos.has(chave)) return;
       vistos.add(chave);
-      out.push({ t, m: 'Seção do site', x: [c.dataset.sub, c.querySelector('.cat-count').textContent.trim()].filter(Boolean).join(' '), abrir: () => goToView(v, c) });
+      out.push({ t, m: 'Seção do site', x: [c.dataset.sub, c.querySelector('.cat-count')?.textContent.trim()].filter(Boolean).join(' '), abrir: () => goToView(v, c) });
     });
     return out;
   }
