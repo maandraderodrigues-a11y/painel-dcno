@@ -352,6 +352,24 @@
   .gr-m { display: block; font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
   .gr-s { font-size: 12.5px; color: var(--ink-secondary); margin-top: 3px; line-height: 1.45; }
   .gr-item mark { background: rgba(227,6,19,0.15); color: inherit; border-radius: 3px; padding: 0 1px; }
+  .gr-resposta { margin: 4px 0 10px; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft-bg); }
+  .gr-resposta-tag { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-soft-ink); }
+  .gr-resposta-t { margin: 4px 0 2px; font-size: 15px; font-weight: 700; color: var(--ink-primary); }
+  .gr-resposta-x { margin: 0 0 6px; font-size: 13px; color: var(--ink-secondary); }
+  .gr-resposta-l { background: none; border: 0; padding: 0; font: inherit; font-size: 13px; font-weight: 600; color: var(--accent); cursor: pointer; text-decoration: none; }
+  .gr-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 10px; align-items: start; padding-bottom: 4px; }
+  .gr-quadro { border: 1px solid var(--border); border-radius: 12px; padding: 8px; background: var(--surface); min-width: 0; }
+  .gr-quadro .gr-grupo-head { padding: 0 6px; }
+  .gr-quadro .gr-grupo-head h3 + * { margin-left: auto; }
+  .gr-quadro .gr-item { padding: 6px; }
+  .gr-quadro .gr-s { -webkit-line-clamp: 2; }
+  .gr-quadro .gr-todos { margin: 2px 0 0; }
+  .gr-aviso { font-size: 12.5px; color: var(--ink-muted); margin: 4px 6px 6px; }
+  .gr-travado .gr-lock-row { padding: 0 6px 4px; }
+  .gr-voltar { background: none; border: 0; padding: 6px 2px; color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .gr-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  .gr-chip { border: 1px solid var(--border-strong); border-radius: 100px; padding: 5px 12px; background: var(--surface); color: var(--ink-primary); font: inherit; font-size: 13px; cursor: pointer; }
+  .gr-travas { display: grid; gap: 10px; min-width: 0; }
   .gr-vazio { padding: 18px 4px 8px; font-size: 14px; color: var(--ink-secondary); }
   .gr-lock { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 10px; }
   .gr-lock-title { font-size: 12px; color: var(--ink-muted); margin: 0 0 8px; }
@@ -1073,8 +1091,8 @@
 
         <div class="source-banner">
           <div class="source-banner-text">
-            <p class="source-banner-title">Fonte oficial: portal de Legislação do SIGCON-Saída</p>
-            <p class="source-banner-desc">Lista completa extraída do portal (todas as páginas de cada categoria, não só a primeira). Cada item linka direto ao texto oficial.</p>
+            <p class="source-banner-title">Fonte oficial: portal de Legislação do SIGCON-Saída, portal de Emendas Parlamentares e Pesquisa Legislativa de MG</p>
+            <p class="source-banner-desc">Lista completa extraída dos portais oficiais (todas as páginas de cada categoria, não só a primeira). Cada item linka direto ao texto oficial.</p>
           </div>
           <a class="btn-red" href="https://sigconsaida.mg.gov.br/legislacoes/" target="_blank" rel="noopener">
             Abrir portal SIGCON-Saída
@@ -2929,6 +2947,206 @@
     renderLaws();
     document.getElementById('law-list-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  // ===== Busca inteligente: outros nomes, plural, erros de digitação e número de norma =====
+  // Para ensinar um nome novo à busca, basta acrescentá-lo em "termos" do assunto certo.
+  const ASSUNTOS = [
+    { id: 'precos', ordem: true, termos: ['dispensa de orçamento', 'orçamento', 'resolução de preços', 'resolução de preço', 'tabela de preços', 'preço de referência', 'itens padronizados', 'três orçamentos', '3 orçamentos', 'cotação', 'cotação de preços', 'pesquisa de preços', 'planilha de itens e custos', 'preço de trator', 'preço de veículo', 'preço de computador', 'preço de notebook', 'preço de ambulância', 'quanto custa'],
+      principais: ['dispensa da apresentação de orçamentos', 'orçamento', 'cotação', 'pesquisa de preços'], evitar: ['estado', 'anual', 'loa', 'ldo', 'orçamentária', 'orçamentário'] },
+    { id: 'senha', termos: ['senha', 'login', 'usuário revogado', 'usuário bloqueado', 'recuperar acesso', 'não consigo entrar', 'esqueci a senha', 'trocar senha', 'primeiro acesso', 'acesso ao sigcon'], principais: ['senha', 'usuário revogado'] },
+    { id: 'cagec', termos: ['cagec', 'cadastro de convenentes', 'cadastrar prefeitura', 'cadastrar entidade', 'cadastrar associação', 'certificado de regularidade', 'crc', 'habilitação da entidade'], principais: ['cagec', 'cadastro geral de convenentes'] },
+    { id: 'contas', termos: ['prestação de contas', 'prestar contas', 'comprovar gastos', 'comprovação de despesas'], principais: ['prestação de contas'] },
+    { id: 'osc', termos: ['osc', 'ong', 'organização da sociedade civil', 'terceiro setor', 'entidade sem fins lucrativos', 'associação sem fins lucrativos', 'mrosc', 'marco regulatório', 'termo de fomento', 'termo de colaboração'], principais: ['organizações da sociedade civil', 'mrosc'] },
+    { id: 'convenio', termos: ['convênio de saída', 'repasse para prefeitura', 'repasse ao município', 'parceria com município'], principais: ['convênio de saída'] },
+    { id: 'aditivo', termos: ['termo aditivo', 'aditivo', 'aditamento', 'prorrogação', 'prorrogar', 'aumentar prazo', 'mais prazo', 'estender vigência'], principais: ['aditivo', 'prorrogação'] },
+    { id: 'devolucao', ordem: true, termos: ['devolução de recursos', 'devolver dinheiro', 'devolver recurso', 'sobra de dinheiro', 'saldo remanescente', 'restituição', 'ressarcimento'], principais: ['devolução', 'saldo remanescente', 'ressarcimento'] },
+    { id: 'rendimento', ordem: true, termos: ['rendimentos', 'aplicação financeira', 'juros da conta'], principais: ['rendimentos', 'aplicação financeira'] },
+    { id: 'emenda', termos: ['emenda parlamentar', 'emendas impositivas', 'emenda de deputado', 'verba de deputado', 'dinheiro de deputado', 'indicação parlamentar'], principais: ['emendas parlamentares'] },
+    { id: 'licitacao', termos: ['licitação', 'licitar', 'pregão', 'nova lei de licitações', 'lei 14133', 'contratar fornecedor'], principais: ['licitação'] },
+    { id: 'eleicao', termos: ['período eleitoral', 'eleições', 'ano eleitoral', 'defeso eleitoral', 'vedações eleitorais', 'normas eleitorais'], principais: ['eleitoral', 'eleições'] },
+    { id: 'lgpd', termos: ['lgpd', 'proteção de dados', 'dados pessoais'], principais: ['proteção de dados', 'lgpd'] },
+    { id: 'lrf', termos: ['lrf', 'lei de responsabilidade fiscal', 'responsabilidade fiscal'], principais: ['responsabilidade fiscal'] },
+    { id: 'contrapartida', termos: ['contrapartida', 'parte do município'], principais: ['contrapartida'] },
+    { id: 'plano', termos: ['plano de trabalho', 'proposta de convênio', 'cadastrar proposta'], principais: ['plano de trabalho'] },
+  ];
+  // Cartão "Resposta principal": só assuntos conferidos. Rever quando a norma mudar.
+  const RESPOSTAS = {
+    precos: { titulo: 'Dispensa de orçamentos (conhecida como "Resolução de Preços")', texto: 'Resolução SEGOV nº 07/2026. Vale por 365 dias a partir da publicação (03/02/2026).', href: 'https://www.pesquisalegislativa.mg.gov.br/LegislacaoCompleta.aspx?cod=220085&marc=', link: 'Abrir a resolução ↗', ate: '2027-02-02' },
+    senha: { titulo: 'Senha ou usuário do SIGCON bloqueado', texto: 'Veja o passo a passo nas Perguntas frequentes.', faq: 'usuário do SIGCON está revogado', link: 'Ver o passo a passo →' },
+  };
+  const SOBRAS = new Set(('a o e de da do das dos em na no nas nos para pra por com um uma as os ao aos que qual quais como onde quando quem ' +
+    'eu meu minha meus minhas me se ser ter tem e faco fazer faz posso pode quero queria preciso gostaria saber sobre encontrar acho achar ver ' +
+    'nao consigo esta estou foi sao isso esse essa este esta algum alguma norma sobre').split(' '));
+  // "nao consigo" e "como" saem da busca, mas continuam valendo para reconhecer os outros nomes
+  const ABREV = { res: 'resolucao', resol: 'resolucao', dec: 'decreto', vc: 'voce', pc: 'prestacao de contas', docs: 'documentos' };
+
+  function singular(w) {
+    if (w.length <= 3 || /\d/.test(w)) return w;
+    if (/(coes|soes|oes|aes)$/.test(w)) return w.replace(/(oes|aes)$/, 'ao');
+    if (w.length > 4 && /ais$/.test(w) && w !== 'mais') return w.slice(0, -3) + 'al';
+    if (w.length > 5 && /eis$/.test(w)) return w.slice(0, -3) + 'el';
+    if (/ns$/.test(w)) return w.slice(0, -2) + 'm';
+    if (/(res|zes)$/.test(w)) return w.slice(0, -2);
+    if (/s$/.test(w) && !/(ss|us)$/.test(w)) return w.slice(0, -1);
+    return w;
+  }
+  function formas(w) {
+    const f = [w];
+    if (/ao$/.test(w)) f.push(w.slice(0, -2) + 'oes');
+    if (/al$/.test(w)) f.push(w.slice(0, -2) + 'ais');
+    if (/el$/.test(w)) f.push(w.slice(0, -2) + 'eis');
+    if (/m$/.test(w)) f.push(w.slice(0, -1) + 'ns');
+    return f;
+  }
+  const palavrasSimples = (s) => norm(s).replace(/(\d)\.(?=\d{3})/g, '$1').replace(/[^a-z0-9/]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+  const semSobras = (lista) => lista.filter(w => !SOBRAS.has(w)).map(singular);
+  const TERMOS = ASSUNTOS.flatMap(a => a.termos.map(t => {
+    const todas = palavrasSimples(t).map(singular), uteis = semSobras(palavrasSimples(t));
+    return { assunto: a, chave: uteis.length ? uteis : todas, inteiro: todas, texto: t };
+  }));
+
+  // distância entre palavras (troca, falta, sobra ou inversão de letras)
+  function distancia(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let p2 = [], p1 = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const at = [i];
+      for (let j = 1; j <= b.length; j++) {
+        let v = Math.min(p1[j] + 1, at[j - 1] + 1, p1[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+        at[j] = v;
+      }
+      p2 = p1; p1 = at;
+    }
+    return p1[b.length];
+  }
+  function vocabularioDe(textos) {
+    const v = new Map();
+    const soma = (t) => (norm(t).match(/[a-z]{3,}/g) || []).forEach(w => v.set(w, (v.get(w) || 0) + 1));
+    textos.forEach(soma);
+    ASSUNTOS.forEach(a => a.termos.forEach(t => { for (let i = 0; i < 20; i++) soma(t); }));
+    return v;
+  }
+  function corrigir(w, vocab) {
+    if (w.length < 5 || /\d/.test(w) || SOBRAS.has(w) || ABREV[w]) return w;
+    const s = singular(w);
+    for (const k of vocab.keys()) if (k.startsWith(s)) return w;
+    if (formas(s).some(f => vocab.has(f))) return w;
+    // troca de letras que soam parecido: orsamento, licitasao, prestassao
+    const som = (x) => x.replace(/ss|ç|sc/g, 's').replace(/c(?=[ei])/g, 's').replace(/c(?=[aou])/g, 's').replace(/z/g, 's').replace(/^h/, '');
+    const max = w.length >= 8 ? 2 : 1;
+    let melhor = null, nota = Infinity;
+    for (const [k, n] of vocab) {
+      if (Math.abs(k.length - w.length) > max || (k[0] !== w[0] && som(k) !== som(w))) continue;
+      const d = som(k) === som(w) ? 0.5 : distancia(w, k, max);
+      if (d > max) continue;
+      const x = d - Math.min(n, 400) / 1000;
+      if (x < nota) { nota = x; melhor = k; }
+    }
+    return melhor || w;
+  }
+
+  function interpretar(consulta, vocab) {
+    let bruto = ' ' + norm(consulta).replace(/(\d)\.(?=\d{3})/g, '$1') + ' ';
+    // número de norma: "7/2026", "nº 006 de 2025", "res 24/25", "resolução 7 2026"
+    let ref = null;
+    bruto = bruto.replace(/(?:\bn[o.]*\s*)?\b0*(\d{1,5})\s*(?:\/\s*(\d{4}|\d{2})|\s+(?:de\s+)?(20\d{2}))\b/, (m, n, a, b) => {
+      let ano = a || b; if (ano.length === 2) ano = (+ano > 60 ? '19' : '20') + ano;
+      ref = { num: n, ano }; return ' ';
+    });
+    let ws = palavrasSimples(bruto).flatMap(w => (ABREV[w] || w).split(' '));
+    const corrigidas = ws.map(w => corrigir(w, vocab));
+    const mudou = corrigidas.some((w, i) => w !== ws[i]);
+    ws = corrigidas;
+    const sing = ws.map(singular), usado = new Array(ws.length).fill(false);
+    const conceitos = [], assuntos = [];
+    const acha = (seq, pulaSobras) => {
+      const idx = [];
+      let k = 0;
+      for (let i = 0; i < sing.length && k < seq.length; i++) {
+        if (!usado[i] && sing[i] === seq[k]) { idx.push(i); k++; }
+        else if (pulaSobras && idx.length && SOBRAS.has(ws[i])) continue;
+        else if (idx.length) { idx.length = 0; k = 0; i--; if (sing[i + 1] !== seq[0]) i++; }
+      }
+      return k === seq.length ? idx : null;
+    };
+    [...TERMOS].sort((a, b) => b.inteiro.length - a.inteiro.length).forEach(t => {
+      const idx = acha(t.inteiro, false) || (t.chave.length > 1 ? acha(t.chave, true) : null);
+      if (!idx) return;
+      const a = t.assunto;
+      if (a.evitar && a.evitar.some(e => sing.includes(singular(norm(e))))) return;
+      idx.forEach(i => usado[i] = true);
+      if (assuntos.includes(a.id)) return;
+      assuntos.push(a.id);
+      const alternativas = a.termos.map(x => semSobras(palavrasSimples(x))).filter(x => x.length);
+      const proprio = semSobras(idx.map(i => ws[i])).filter(w => !/^\d{1,2}$/.test(w));
+      conceitos.push({ assunto: a, proprio, alternativas, principais: (a.principais || []).map(x => semSobras(palavrasSimples(x))) });
+    });
+    ws.forEach((w, i) => {
+      if (usado[i] || SOBRAS.has(w)) return;
+      conceitos.push({ proprio: [sing[i]], alternativas: [[sing[i]]], principais: [] });
+    });
+    if (!conceitos.length && !ref) ws.forEach(w => conceitos.push({ proprio: [singular(w)], alternativas: [[singular(w)]], principais: [] }));
+    const marcar = [...new Set(conceitos.flatMap(c => [c.proprio, ...c.principais].flat()).flatMap(formas))].filter(w => w.length > 2);
+    if (ref) marcar.push(ref.num);
+    return { conceitos, ref, assuntos, marcar, corrigido: mudou ? ws.join(' ') + (ref ? ' ' + ref.num + '/' + ref.ano : '') : '' };
+  }
+
+  const escapa = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const RX = new Map();
+  function posicoes(texto, palavra) {
+    let rx = RX.get(palavra);
+    if (!rx) {
+      const miolo = formas(palavra).map(escapa).join('|');
+      rx = new RegExp('(?<![a-z0-9])(?:' + miolo + ')' + (palavra.length <= 3 && !/\d/.test(palavra) ? '(?![a-z0-9])' : ''), 'g');
+      RX.set(palavra, rx);
+    }
+    return [...texto.matchAll(rx)].map(m => m.index);
+  }
+  // todas as palavras presentes; nos outros nomes, elas precisam estar próximas umas das outras
+  function tem(texto, palavras, perto) {
+    if (!palavras.length) return false;
+    const ps = palavras.map(w => posicoes(texto, w));
+    if (ps.some(p => !p.length)) return false;
+    return !perto || palavras.length === 1 || ps[0].some(i => ps.every(p => p.some(j => Math.abs(j - i) <= 90)));
+  }
+  function textoSemPontos(it) { return it.h2 || (it.h2 = it.h.replace(/(\d)\.(?=\d{3})/g, '$1')); }
+
+  function avaliar(it, c, minimo) {
+    // nos resultados parecidos, o assunto reconhecido tem de aparecer de forma direta
+    if (minimo && c.assuntos.length && !c.conceitos.some(k => k.assunto && (tem(textoSemPontos(it), k.proprio, true) || k.principais.some(a => tem(textoSemPontos(it), a, true))))) return 0;
+    const h = textoSemPontos(it), ht = it.ht2 || (it.ht2 = it.ht.replace(/(\d)\.(?=\d{3})/g, '$1'));
+    let s = 0, ok = 0, total = c.conceitos.length + (c.ref ? 1 : 0);
+    c.conceitos.forEach(k => {
+      const proprio = tem(h, k.proprio, false);
+      const outro = k.alternativas.some(a => tem(h, a, true));
+      const principal = k.principais.findIndex(a => tem(h, a, true));
+      if (!proprio && !outro && principal < 0) return;
+      ok++;
+      // só nos assuntos com "ordem" a posição em "principais" pesa; nos demais, valem igual (o mais novo vem antes)
+      const ordem = k.assunto && k.assunto.ordem;
+      s += 1 + (proprio || (!ordem && principal >= 0) ? 2 : 0) + (tem(ht, k.proprio, false) ? 4 : 0) + (principal >= 0 ? 12 - (ordem ? Math.min(principal, 5) * 2 : 0) : 0);
+    });
+    if (c.ref) {
+      const n = c.ref.num, a = c.ref.ano;
+      if (new RegExp('(?<!\\d)0*' + n + '\\s*/\\s*' + a).test(ht)) { ok++; s += 40; }
+      else if (new RegExp('(?<![\\d/])0*' + n + '(?:\\s*/\\s*|,? de \\d{1,2}o? de [a-z]+ de )' + a).test(h)) { ok++; s += 8; }
+    }
+    if (!(ok >= (minimo || total) && ok > 0)) return 0;
+    // norma marcada como revogada vai para o fim
+    return Math.max(1, s + ok * 5 - (h.includes('[revogad') ? 15 : 0));
+  }
+  // quantas palavras bastam para um resultado "parecido" (0 = não mostrar parecidos)
+  function minimoParecido(c) {
+    const n = c.conceitos.length + (c.ref ? 1 : 0);
+    if (c.assuntos.length) return n > 1 ? 1 : 0;
+    return n >= 3 ? Math.ceil(n * 2 / 3) : 0;
+  }
+  const dataDe = (it) => { const m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(it.m || ''); return m ? +(m[3] + m[2] + m[1]) : 0; };
+  function procurar(itens, c, minimo) {
+    return itens.map(it => ({ it, s: avaliar(it, c, minimo) })).filter(r => r.s)
+      .sort((a, b) => b.s - a.s || dataDe(b.it) - dataDe(a.it));
+  }
+
   // ===== Busca da tela inicial (Márcio, 13/11) =====
   // Só roda com Enter ou clique na lupa; procura em todo o site, sem acento e sem maiúsculas;
   // todas as palavras precisam aparecer. Os principais resultados aparecem no próprio quadro de vidro.
@@ -3061,19 +3279,6 @@
       todos: (q) => { goToView('chamados'); document.getElementById('chamado-search').value = q; renderChamados(q); } },
   ];
 
-  function pontuar(it, ws, frase) {
-    for (const w of ws) if (!contemPalavra(it, 'h', w)) return 0;
-    let s = 1;
-    if (it.ht.includes(frase)) s += 12;
-    for (const w of ws) {
-      if (contemPalavra(it, 'ht', w)) {
-        s += 4;
-        if (new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(it.ht)) s += 2;
-      }
-    }
-    return s;
-  }
-
   // trecho do texto em volta da 1ª palavra encontrada (a normalização preserva o tamanho do texto)
   function trecho(texto, ws) {
     if (!texto) return '';
@@ -3120,20 +3325,39 @@
     if (travado('projetos-lock')) await tryUnlockProjetos(GESTAO_PASSWORD, true);
   }
 
-  function renderTravas() {
-    lockEl.innerHTML = '';
-    const linhas = [];
-    if (!(CONTRATOS && PROJETOS)) linhas.push({ id: 'gestao', rotulo: 'Gestão SCCP — Contratos e Projetos' });
-    if (!CHAMADOS.length) linhas.push({ id: 'chamados', rotulo: 'Chamados antigos (Freshdesk)' });
-    lockEl.style.display = linhas.length ? '' : 'none';
-    if (!linhas.length) return;
-    lockEl.innerHTML = '<p class="gr-lock-title">🔒 Áreas restritas ainda fora da busca. Informe a senha para incluí-las:</p>';
-    linhas.forEach(l => {
-      const row = document.createElement('div');
-      row.className = 'gr-lock-row';
-      row.innerHTML = '<span class="rot"></span><input type="password" autocomplete="off" placeholder="Senha de acesso"><button type="button">Incluir na busca</button><span class="err" hidden></span>';
-      row.querySelector('.rot').textContent = l.rotulo;
-      const inp = row.querySelector('input'), btn = row.querySelector('button'), err = row.querySelector('.err');
+  // Resultado em quadros por categoria (Márcio, 27/11)
+  const ORDEM_QUADROS = ['legislacao', 'faq', 'juris', 'contratos', 'projetos', 'chamados', 'equipe', 'secoes'];
+  const SUGESTOES = ['dispensa de orçamentos', 'senha', 'prestação de contas', 'cadastro no CAGEC'];
+  let estado = null, vocabCache = null, vocabChave = '';
+
+  function el(tag, classe, texto) {
+    const e = document.createElement(tag);
+    if (classe) e.className = classe;
+    if (texto) e.textContent = texto;
+    return e;
+  }
+  function botao(classe, texto, acao) {
+    const b = el('button', classe, texto);
+    b.type = 'button';
+    b.addEventListener('click', acao);
+    return b;
+  }
+
+  function quadrosTravados(grade) {
+    const travas = [];
+    if (!(CONTRATOS && PROJETOS)) travas.push({ id: 'gestao', rotulo: 'Contratos e Projetos' });
+    if (!CHAMADOS.length) travas.push({ id: 'chamados', rotulo: 'Chamados antigos' });
+    if (!travas.length) return;
+    const coluna = el('div', 'gr-travas');
+    grade.appendChild(coluna);
+    travas.forEach(l => {
+      const q = el('section', 'gr-quadro gr-travado');
+      q.innerHTML = '<div class="gr-grupo-head"><h3></h3><span aria-hidden="true">🔒</span></div>' +
+        '<p class="gr-aviso">Informe a senha para incluir na busca.</p>' +
+        '<div class="gr-lock-row"><input type="password" autocomplete="off" placeholder="Senha de acesso"><button type="button">Incluir</button><span class="err" hidden></span></div>';
+      q.querySelector('h3').textContent = l.rotulo;
+      const inp = q.querySelector('input'), btn = q.querySelector('button'), err = q.querySelector('.err');
+      inp.setAttribute('aria-label', 'Senha de acesso — ' + l.rotulo);
       const liberar = async () => {
         if (!inp.value) { inp.focus(); return; }
         btn.disabled = true; err.hidden = true;
@@ -3149,8 +3373,76 @@
       };
       btn.addEventListener('click', liberar);
       inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') liberar(); });
-      lockEl.appendChild(row);
+      coluna.appendChild(q);
     });
+  }
+
+  function cartaoResposta(id) {
+    const r = RESPOSTAS[id];
+    if (!r) return null;
+    const d = el('div', 'gr-resposta');
+    d.appendChild(el('span', 'gr-resposta-tag', 'Resposta principal'));
+    d.appendChild(el('p', 'gr-resposta-t', r.titulo));
+    const vencida = r.ate && new Date() > new Date(r.ate + 'T23:59:59');
+    d.appendChild(el('p', 'gr-resposta-x', r.texto + (vencida ? ' Esse prazo terminou: confira se já existe resolução nova.' : '')));
+    if (r.href) {
+      const a = el('a', 'gr-resposta-l', r.link);
+      a.href = r.href; a.target = '_blank'; a.rel = 'noopener';
+      d.appendChild(a);
+    } else if (r.faq) {
+      const faq = GRUPOS.find(g => g.id === 'faq').itens().find(it => it.t.includes(r.faq));
+      if (!faq) return null;
+      d.appendChild(botao('gr-resposta-l', r.link, faq.abrir));
+    }
+    return d;
+  }
+
+  function desenharBusca() {
+    const { q, c, grupos, parecidos, aberta } = estado;
+    const total = grupos.reduce((s, g) => s + g.achados.length, 0);
+    corpoEl.innerHTML = '';
+    lockEl.innerHTML = ''; lockEl.style.display = 'none';
+    let resumo = total ? '<strong>' + total + '</strong> resultado' + (total > 1 ? 's' : '') + ' para “' + esc(q) + '”' : '';
+    if (total && c.corrigido) resumo += ' · mostrando resultados para “<strong>' + esc(c.corrigido) + '</strong>”';
+    if (total && parecidos) resumo += ' · não achei todas as palavras, veja resultados parecidos';
+    resumoEl.innerHTML = resumo;
+
+    const grupoAberto = aberta && grupos.find(g => g.id === aberta);
+    if (grupoAberto) {
+      corpoEl.appendChild(botao('gr-voltar', '← Voltar a todas as categorias', () => { estado.aberta = null; desenharBusca(); }));
+      const sec = el('section', 'gr-grupo');
+      const head = el('div', 'gr-grupo-head');
+      head.appendChild(el('h3', '', grupoAberto.nome));
+      head.appendChild(el('span', 'gr-n', String(grupoAberto.achados.length)));
+      sec.appendChild(head);
+      grupoAberto.achados.slice(0, 100).forEach(r => sec.appendChild(elItem(r.it, c.marcar)));
+      if (grupoAberto.achados.length > 100) sec.appendChild(el('p', 'gr-aviso', 'Mostrando os 100 primeiros. Acrescente uma palavra para afinar a busca.'));
+      corpoEl.appendChild(sec);
+      resultsEl.scrollTop = 0;
+      return;
+    }
+
+    c.assuntos.forEach(id => { const card = cartaoResposta(id); if (card) corpoEl.appendChild(card); });
+    if (!total) {
+      corpoEl.appendChild(el('p', 'gr-vazio', 'Não encontrei nada para “' + q + '”. Tente outras palavras ou um destes assuntos:'));
+      const chips = el('div', 'gr-chips');
+      SUGESTOES.forEach(t => chips.appendChild(botao('gr-chip', t, () => { globalSearch.value = t; clearBtn.hidden = false; executarBusca(); })));
+      corpoEl.appendChild(chips);
+    }
+    const grade = el('div', 'gr-grade');
+    ORDEM_QUADROS.map(id => grupos.find(g => g.id === id)).filter(g => g && g.achados.length).forEach(g => {
+      const quadro = el('section', 'gr-quadro');
+      const head = el('div', 'gr-grupo-head');
+      head.appendChild(el('h3', '', g.nome));
+      head.appendChild(el('span', 'gr-n', String(g.achados.length)));
+      quadro.appendChild(head);
+      g.achados.slice(0, 2).forEach(r => quadro.appendChild(elItem(r.it, c.marcar)));
+      if (g.achados.length > 2) quadro.appendChild(botao('gr-todos', 'Ver os ' + g.achados.length + ' resultados →', () => { estado.aberta = g.id; desenharBusca(); }));
+      grade.appendChild(quadro);
+    });
+    quadrosTravados(grade);
+    corpoEl.appendChild(grade);
+    resultsEl.scrollTop = 0;
   }
 
   async function executarBusca() {
@@ -3160,51 +3452,20 @@
     buscaAtual = q;
     stageEl.classList.add('stage--busca');
     resumoEl.textContent = 'Buscando…';
-    corpoEl.innerHTML = '';
+    corpoEl.innerHTML = ''; lockEl.innerHTML = '';
     await destravarGestao();
     if (seq !== buscaSeq) return;
 
-    const todas = palavrasDe(q);
-    const uteis = todas.filter(w => !LIGACAO.has(w));
-    const ws = uteis.length ? uteis : todas;
-    const frase = todas.join(' ');
-    let total = 0;
-    const frag = document.createDocumentFragment();
-    GRUPOS.forEach(g => {
-      if (g.pronto && !g.pronto()) return;
-      const achados = [];
-      g.itens().forEach(it => { const s = pontuar(it, ws, frase); if (s) achados.push({ it, s }); });
-      if (!achados.length) return;
-      achados.sort((a, b) => b.s - a.s);
-      total += achados.length;
-      const sec = document.createElement('section');
-      sec.className = 'gr-grupo';
-      const head = document.createElement('div');
-      head.className = 'gr-grupo-head';
-      head.innerHTML = '<h3></h3><span class="gr-n">' + achados.length + '</span>';
-      head.querySelector('h3').textContent = g.nome;
-      if (g.todos && achados.length > g.max) {
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'gr-todos';
-        b.textContent = 'Ver todos os ' + achados.length + ' →';
-        b.addEventListener('click', () => g.todos(q));
-        head.appendChild(b);
-      }
-      sec.appendChild(head);
-      achados.slice(0, g.max).forEach(r => sec.appendChild(elItem(r.it, ws)));
-      frag.appendChild(sec);
-    });
-    if (!total) {
-      const v = document.createElement('p');
-      v.className = 'gr-vazio';
-      v.textContent = 'Nada encontrado para “' + q + '”. Confira a grafia ou tente menos palavras.';
-      frag.appendChild(v);
-    }
-    corpoEl.innerHTML = '';
-    corpoEl.appendChild(frag);
-    resumoEl.innerHTML = total ? '<strong>' + total + '</strong> resultado' + (total > 1 ? 's' : '') + ' para “' + esc(q) + '”' : '';
-    renderTravas();
-    resultsEl.scrollTop = 0;
+    const base = GRUPOS.filter(g => !g.pronto || g.pronto()).map(g => ({ id: g.id, nome: g.nome, itens: g.itens() }));
+    const chave = base.map(g => g.id + g.itens.length).join('|');
+    if (chave !== vocabChave) { vocabCache = vocabularioDe(base.flatMap(g => g.itens.map(i => i.h))); vocabChave = chave; }
+    const c = interpretar(q, vocabCache);
+    const rodar = (minimo) => base.map(g => ({ id: g.id, nome: g.nome, achados: procurar(g.itens, c, minimo) }));
+    let grupos = rodar(), parecidos = false;
+    const minimo = minimoParecido(c);
+    if (minimo && !grupos.some(g => g.achados.length)) { grupos = rodar(minimo); parecidos = true; }
+    estado = { q, c, grupos, parecidos, aberta: null };
+    desenharBusca();
   }
 
   function fecharBusca() {
