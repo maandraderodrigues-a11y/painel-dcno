@@ -209,6 +209,7 @@
     font-family: inherit;
   }
   .search-box input::placeholder { color: var(--ink-muted); }
+  .search-box-elevated { background: var(--surface); border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
   .search-kbd {
     font-size: 10.5px; color: var(--ink-muted);
     border: 1px solid var(--border-strong); border-radius: 5px;
@@ -614,6 +615,32 @@
   .law-card:hover .law-link { text-decoration: underline; }
   .law-note { font-size: 11.5px; color: var(--ink-muted); text-align: center; margin-top: 14px; }
 
+  /* Tipos de legislação (botões) e lista simples de normas — substitui os cards dentro de cada tipo */
+  .law-type-list { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 18px; }
+  .law-type-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 100px;
+    padding: 9px 16px; font-family: inherit; font-size: 13px; font-weight: 700;
+    color: var(--ink-primary); cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .law-type-btn:hover { background: var(--surface-2); }
+  .law-type-btn .law-type-n { font-weight: 700; color: var(--ink-muted); font-size: 11.5px; }
+  .law-voltar-btn {
+    display: inline-flex; align-items: center; gap: 6px; background: none; border: 0;
+    color: var(--accent-soft-ink); font-family: inherit; font-size: 13.5px; font-weight: 700;
+    cursor: pointer; padding: 6px 2px; margin-bottom: 14px;
+  }
+  .law-list-plain { display: flex; flex-direction: column; }
+  .law-row {
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+    padding: 11px 2px; border-bottom: 1px dashed var(--border); text-decoration: none; cursor: pointer;
+  }
+  .law-row:last-child { border-bottom: none; }
+  .law-row:hover .law-row-title { color: var(--accent); text-decoration: underline; }
+  .law-row-title { font-size: 13.5px; font-weight: 600; color: var(--ink-primary); }
+  .law-row-meta { font-size: 11.5px; color: var(--ink-muted); white-space: nowrap; }
+
   /* Chamados antigos (Freshdesk) */
   .warn-banner {
     display: flex; gap: 12px;
@@ -804,19 +831,10 @@
   .gloss-grid b { display: block; font-size: 12px; margin-bottom: 2px; }
   .gloss-grid span { font-size: 11.5px; color: var(--ink-secondary); line-height: 1.4; }
 
-  .eq-group { margin-bottom: 14px; }
-  .eq-group-btn {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
-    padding: 14px 18px; font-family: inherit; cursor: pointer; text-align: left;
-    transition: background .15s ease, border-color .15s ease;
-  }
-  .eq-group-btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
-  .eq-group-btn .chev { transition: transform .2s ease; flex-shrink: 0; }
-  .eq-group-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
-  .eq-group-title { font-size: 15px; font-weight: 800; margin: 0; }
-  .eq-group-body { padding: 16px 2px 8px; }
-  .eq-group-body[hidden] { display: none; }
+  .eq-tile.active { border-color: var(--accent); box-shadow: var(--shadow-md); }
+  .eq-tile.active .suporte-hub-ic { box-shadow: 0 0 0 2px var(--accent) inset; }
+  .eq-panel { margin-top: 22px; }
+  .eq-panel[hidden] { display: none; }
   .eq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
   .eq-card {
     display: flex; flex-direction: column; align-items: center; text-align: center;
@@ -1052,20 +1070,16 @@
 
         <div id="suporte-gestao" style="display:none;">
           <button type="button" class="suporte-back-btn" data-voltar>← Voltar</button>
-          <div class="section">
-            <div class="section-head"><h2 class="section-title">Gestão SCCP</h2><span class="count">Área restrita</span></div>
-            <div class="cat-grid">
-              <div class="cat-card org-quick" data-view="contratos">
-                <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg></div>
-                <div class="cat-label">Contratos</div>
-                <div class="cat-count">Processos SEI, vigências e execução orçamentária</div>
-              </div>
-              <div class="cat-card org-quick" data-view="projetos">
-                <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></div>
-                <div class="cat-label">Projetos</div>
-                <div class="cat-count">Prazos, riscos por área e histórico de alterações</div>
-              </div>
-            </div>
+          <div class="section-head"><h2 class="section-title">Gestão SCCP</h2><span class="count">Área restrita</span></div>
+          <div class="suporte-hub">
+            <button type="button" class="suporte-hub-btn org-quick" data-view="contratos" style="--ic-bg:#FBE3E7; --ic-fg:#8C1C32;">
+              <span class="suporte-hub-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg></span>
+              <span class="suporte-hub-label">Contratos</span>
+            </button>
+            <button type="button" class="suporte-hub-btn org-quick" data-view="projetos" style="--ic-bg:#FAEEDA; --ic-fg:#633806;">
+              <span class="suporte-hub-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span>
+              <span class="suporte-hub-label">Projetos</span>
+            </button>
           </div>
         </div>
       </div>
@@ -1078,64 +1092,55 @@
           <p class="page-sub">Leis, decretos e resoluções aplicáveis a convênios de saída, termos de fomento e de colaboração, acordos de cooperação e contratos de gestão.</p>
         </div>
 
-        <div class="source-banner">
-          <div class="source-banner-text">
-            <p class="source-banner-title">Fonte oficial: portal de Legislação do SIGCON-Saída, portal de Emendas Parlamentares e Pesquisa Legislativa de MG</p>
-            <p class="source-banner-desc">Lista completa extraída dos portais oficiais (todas as páginas de cada categoria, não só a primeira). Cada item linka direto ao texto oficial.</p>
-          </div>
-          <a class="btn-red" href="https://sigconsaida.mg.gov.br/legislacoes/" target="_blank" rel="noopener">
-            Abrir portal SIGCON-Saída
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </a>
-        </div>
-
-        <div class="search-box" style="max-width:none; margin-bottom:14px;">
+        <div class="search-box search-box-elevated" style="max-width:none; margin-bottom:14px;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
           <input type="text" placeholder="Buscar por número, assunto ou palavra da ementa…" id="law-search">
         </div>
 
         <div class="cat-grid" id="law-filters">
-          <div class="cat-card active" data-cat="all">
+          <div class="cat-card active" data-cat="all" style="--ic-bg:#ECECEC; --ic-fg:#595959;">
             <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M9 7h7M9 11h7"/></svg></div>
             <div class="cat-label">Todas</div>
             <div class="cat-count" data-count-for="all"></div>
           </div>
-          <div class="cat-card" data-cat="federal">
+          <div class="cat-card" data-cat="federal" style="--ic-bg:#E6F1FB; --ic-fg:#0C447C;">
             <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 21V8l-2-2-2 2v13"/><path d="M4 21h16"/><path d="M6 21V11l2-2M18 21V11l-2-2"/><path d="M12 2l9 5H3z"/></svg></div>
             <div class="cat-label">Leis Federais</div>
             <div class="cat-count" data-count-for="federal"></div>
           </div>
-          <div class="cat-card" data-cat="estadual">
+          <div class="cat-card" data-cat="estadual" style="--ic-bg:#E1F5EE; --ic-fg:#085041;">
             <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="16" height="12" rx="1"/><path d="M9 21v-5h6v5M4 9l8-6 8 6"/></svg></div>
             <div class="cat-label">Leis Estaduais</div>
             <div class="cat-count" data-count-for="estadual"></div>
           </div>
-          <div class="cat-card" data-cat="decreto">
+          <div class="cat-card" data-cat="decreto" style="--ic-bg:#FAEEDA; --ic-fg:#633806;">
             <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><path d="m9 13.5-2 7.5 5-3 5 3-2-7.5"/></svg></div>
             <div class="cat-label">Decretos</div>
             <div class="cat-count" data-count-for="decreto"></div>
           </div>
-          <div class="cat-card" data-cat="resolucao">
+          <div class="cat-card" data-cat="resolucao" style="--ic-bg:#F0E9FB; --ic-fg:#5B2A86;">
             <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></div>
             <div class="cat-label">Resoluções</div>
             <div class="cat-count" data-count-for="resolucao"></div>
           </div>
-          <div class="cat-card" data-cat="constituicao">
+          <div class="cat-card" data-cat="constituicao" style="--ic-bg:#E1F5F5; --ic-fg:#0E6B7C;">
             <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10 12 4l9 6"/><path d="M5 10v10M9 10v10M15 10v10M19 10v10"/><path d="M3 20h18"/></svg></div>
             <div class="cat-label">Constituições</div>
             <div class="cat-count" data-count-for="constituicao"></div>
           </div>
-          <div class="cat-card" data-cat="tce">
+          <div class="cat-card" data-cat="tce" style="--ic-bg:#FBEAF0; --ic-fg:#72243E;">
             <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m14 4 6 6"/><path d="m4 14 6 6"/><path d="m5.5 7.5 3 3M15.5 17.5l3 3"/><path d="m8 5 3 3-6.5 6.5L2 11z"/><path d="m16 13 3 3-2.5 2.5L13 15z"/><path d="M2 22h8"/></svg></div>
             <div class="cat-label">TCEMG</div>
             <div class="cat-count" data-count-for="tce"></div>
           </div>
         </div>
 
+        <div id="law-types"></div>
         <div id="law-list-wrap">
           <div class="law-grid" id="law-list"></div>
           <p class="law-note" id="law-count"></p>
         </div>
+        <p class="law-note" id="law-source-note">Fonte oficial: portal de Legislação do SIGCON-Saída, portal de Emendas Parlamentares e Pesquisa Legislativa de MG.</p>
       </div>
 
       <!-- VIEW: CHAMADOS ANTIGOS (Freshdesk) -->
@@ -1676,33 +1681,90 @@
   let LAWS = [];
   let currentCat = 'all';
   let currentQuery = '';
+  let currentTipo = null;
+
+  // "Tipo" de legislação (ex.: Decreto Estadual, Resolução SEGOV) = a etiqueta (tag) de cada norma,
+  // sem a parte entre parênteses (datas de alteração, retificações) e com variações parecidas
+  // agrupadas numa só (Márcio pediu mais enxuto: toda "Resolução Conjunta SEGOV/..." vira um tipo único).
+  const TIPO_AGRUPA = {
+    'Decreto Estadual com Numeração Especial': 'Decreto Estadual',
+    'Decreto com Numeração Especial': 'Decreto Estadual',
+    'Emenda À Constituição': 'Emenda Constitucional'
+  };
+  function tipoDe(l) {
+    const base = String(l.tag || '').split(' (')[0].trim();
+    if (/^Resolução Conjunta/i.test(base)) return 'Resolução Conjunta';
+    return TIPO_AGRUPA[base] || base;
+  }
 
   function renderLaws() {
-    const list = document.getElementById('law-list');
-    const countEl = document.getElementById('law-count');
     const qs = palavrasDe(currentQuery);
-    const filtered = LAWS.filter(l => {
-      if (currentCat !== 'all' && l.cat !== currentCat) return false;
-      if (!qs.length) return true;
+    if (qs.length) { renderLawBusca(qs); return; }
+    if (!currentTipo) { renderLawTipos(); return; }
+    renderLawPorTipo();
+  }
+
+  function leisDoCat() {
+    return currentCat === 'all' ? LAWS : LAWS.filter(l => l.cat === currentCat);
+  }
+
+  function montarListaSimples(leis, legendaVazia) {
+    const wrap = document.getElementById('law-list');
+    wrap.className = 'law-list-plain';
+    wrap.innerHTML = leis.length ? leis.map(l =>
+      `<a class="law-row" href="${esc(l.url)}" target="_blank" rel="noopener">
+        <span class="law-row-title">${esc(l.title)}</span>
+        <span class="law-row-meta">${esc(l.meta || '')}</span>
+      </a>`).join('') : `<p class="law-note">${legendaVazia}</p>`;
+  }
+
+  function renderLawTipos() {
+    const leis = leisDoCat();
+    const porTipo = {};
+    leis.forEach(l => { const t = tipoDe(l); (porTipo[t] = porTipo[t] || []).push(l); });
+    const tipos = Object.keys(porTipo).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    document.getElementById('law-types').innerHTML = `
+      <div class="law-type-list">
+        ${tipos.map(t => `<button type="button" class="law-type-btn" data-tipo="${esc(t)}">${esc(t)} <span class="law-type-n">${porTipo[t].length}</span></button>`).join('')}
+      </div>`;
+    document.getElementById('law-list').className = '';
+    document.getElementById('law-list').innerHTML = '';
+    document.getElementById('law-count').textContent = leis.length + ' normas nesta categoria — escolha um tipo acima para ver a lista.';
+    document.querySelectorAll('#law-types .law-type-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentTipo = btn.dataset.tipo;
+        renderLaws();
+        document.getElementById('law-list-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+
+  function dataDaLei(l) {
+    const m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(l.meta || '');
+    return m ? new Date(+m[3], +m[2] - 1, +m[1]) : null;
+  }
+
+  function renderLawPorTipo() {
+    const leis = leisDoCat().filter(l => tipoDe(l) === currentTipo).sort((a, b) => {
+      const da = dataDaLei(a), db = dataDaLei(b);
+      if (da && db) return db - da;
+      return a.title.localeCompare(b.title, 'pt-BR');
+    });
+    document.getElementById('law-types').innerHTML =
+      `<button type="button" class="law-voltar-btn" id="law-voltar-tipos">← Voltar aos tipos</button>`;
+    montarListaSimples(leis, 'Nenhuma norma encontrada para este tipo.');
+    document.getElementById('law-count').textContent = leis.length + (leis.length === 1 ? ' norma do tipo ' : ' normas do tipo ') + currentTipo + '.';
+    document.getElementById('law-voltar-tipos').addEventListener('click', () => { currentTipo = null; renderLaws(); });
+  }
+
+  function renderLawBusca(qs) {
+    const filtered = leisDoCat().filter(l => {
       textoBusca(l, '_h', x => x.title + ' ' + x.desc + ' ' + x.tag + ' ' + (x.aliases || []).join(' '));
       return qs.every(w => contemPalavra(l, '_h', w));
     });
-    list.innerHTML = '';
-    filtered.forEach(l => {
-      const card = document.createElement('a');
-      card.className = 'law-card';
-      card.href = l.url;
-      card.target = '_blank';
-      card.rel = 'noopener';
-      card.innerHTML =
-        '<span class="law-tag cat-' + l.cat + '">' + l.tag + '</span>' +
-        '<p class="law-title">' + l.title + '</p>' +
-        '<div class="law-meta">' + (l.desc || '') + '</div>' +
-        '<div class="law-meta" style="margin-top:2px;">' + l.meta + '</div>' +
-        '<span class="law-link">Ver a norma ↗</span>';
-      list.appendChild(card);
-    });
-    countEl.textContent = filtered.length + ' de ' + LAWS.length + ' normas extraídas do portal SIGCON-Saída (todas as páginas de cada categoria).';
+    document.getElementById('law-types').innerHTML = '';
+    montarListaSimples(filtered, 'Nenhuma norma encontrada para essa busca.');
+    document.getElementById('law-count').textContent = filtered.length + ' de ' + LAWS.length + ' normas extraídas do portal SIGCON-Saída (todas as páginas de cada categoria).';
   }
 
   function updateCatCounts() {
@@ -2698,53 +2760,69 @@
     }
   };
 
+  // Ícone e cor de cada setor — mesmo padrão quadrado da aba Suporte, uma cor por setor.
+  const EQ_TILE_META = {
+    SCCP: { bg: '#FBE3E7', fg: '#8C1C32', icon: '<path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/>' },
+    DCNO: { bg: '#E6F1FB', fg: '#0C447C', icon: '<path d="M12 3 3 7v2a9 9 0 0 0 18 0V7z"/><path d="M12 11v6"/>' },
+    DCGPT: { bg: '#E1F5F5', fg: '#0E6B7C', icon: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6a8 3 0 0 0 16 0V5"/><path d="M4 11v6a8 3 0 0 0 16 0v-6"/>' },
+    DCGC: { bg: '#F0E9FB', fg: '#5B2A86', icon: '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8.5" cy="11.5" r="2"/><path d="M5.5 16c.5-1.8 1.9-2.5 3-2.5s2.5.7 3 2.5"/><path d="M14 9.5h5M14 13h5"/>' }
+  };
+
   function renderEquipe() {
     const eq = EQUIPE_PUBLICA;
-    document.getElementById('equipe-body').innerHTML = eq.grupos.map((g, gi) => {
+    const hub = eq.grupos.map((g, gi) => {
+      const sigla = g.titulo.split(' — ')[0].trim();
+      const m = EQ_TILE_META[sigla] || EQ_TILE_META.SCCP;
+      return `
+      <button type="button" class="suporte-hub-btn eq-tile" data-gi="${gi}" style="--ic-bg:${m.bg}; --ic-fg:${m.fg};">
+        <span class="suporte-hub-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${m.icon}</svg></span>
+        <span class="suporte-hub-label">${esc(sigla)}</span>
+      </button>`;
+    }).join('');
+    document.getElementById('equipe-body').innerHTML = `<div class="suporte-hub">${hub}</div><div class="eq-panel" id="eq-panel" hidden></div>`;
+    document.getElementById('equipe-fonte').textContent = eq.fonte ? `Fonte: ${eq.fonte}` : '';
+
+    function abrirGrupo(gi) {
+      const g = eq.grupos[gi];
       const sigla = g.titulo.split(' — ')[0].trim();
       const org = EQ_ORG_TEXTS[sigla];
-      return `
-      <div class="eq-group">
-        <button type="button" class="eq-group-btn" data-gi="${gi}" aria-expanded="false">
-          <span class="eq-group-title">${esc(g.titulo)}</span>
-          <svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="eq-group-body" id="eq-group-body-${gi}" hidden>
-          ${org ? org.p.map(t => `<p class="org-text">${esc(t)}</p>`).join('') + `<p class="org-source">Fonte: ${esc(org.fonte)}</p>` : ''}
-          <div class="eq-grid">
-            ${g.pessoas.map((p, pi) => `
-              <div class="eq-card" data-g="${gi}" data-p="${pi}">
-                <img class="eq-photo" src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy">
-                <div class="eq-name">${esc(p.nome)}</div>
-                ${p.cargo ? `<div class="eq-role">${esc(p.cargo)}</div>` : ''}
-              </div>`).join('')}
-          </div>
-        </div>
-      </div>`;
-    }).join('');
-    document.getElementById('equipe-fonte').textContent = eq.fonte ? `Fonte: ${eq.fonte}` : '';
-    document.querySelectorAll('.eq-group-btn[data-gi]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const body = document.getElementById('eq-group-body-' + btn.dataset.gi);
-        const abrindo = body.hidden;
-        body.hidden = !abrindo;
-        btn.setAttribute('aria-expanded', String(abrindo));
+      const panel = document.getElementById('eq-panel');
+      panel.innerHTML = `
+        <h3 class="eq-group-title">${esc(g.titulo)}</h3>
+        ${org ? org.p.map(t => `<p class="org-text">${esc(t)}</p>`).join('') + `<p class="org-source">Fonte: ${esc(org.fonte)}</p>` : ''}
+        <div class="eq-grid">
+          ${g.pessoas.map((p, pi) => `
+            <div class="eq-card" data-g="${gi}" data-p="${pi}">
+              <img class="eq-photo" src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy">
+              <div class="eq-name">${esc(p.nome)}</div>
+              ${p.cargo ? `<div class="eq-role">${esc(p.cargo)}</div>` : ''}
+            </div>`).join('')}
+        </div>`;
+      panel.hidden = false;
+      panel.querySelectorAll('.eq-card').forEach(card => {
+        card.addEventListener('click', () => abrirPessoa(eq.grupos[+card.dataset.g].pessoas[+card.dataset.p]));
       });
-    });
-    document.querySelectorAll('.eq-card').forEach(card => {
-      card.addEventListener('click', () => abrirPessoa(eq.grupos[+card.dataset.g].pessoas[+card.dataset.p]));
+    }
+
+    document.querySelectorAll('.eq-tile[data-gi]').forEach(tile => {
+      tile.addEventListener('click', () => {
+        const jaAtivo = tile.classList.contains('active');
+        document.querySelectorAll('.eq-tile').forEach(t => t.classList.remove('active'));
+        if (jaAtivo) { document.getElementById('eq-panel').hidden = true; return; }
+        tile.classList.add('active');
+        abrirGrupo(+tile.dataset.gi);
+      });
     });
   }
 
-  // Abre a aba Equipe já com o botão do setor pedido expandido (usado pela busca do site).
+  // Abre a aba Equipe já com o quadrado do setor pedido selecionado (usado pela busca do site).
   function abrirSetorEquipe(sigla) {
     goToView('equipe');
     const gi = EQUIPE_PUBLICA.grupos.findIndex(g => g.titulo.split(' — ')[0].trim() === sigla);
     if (gi < 0) return;
-    const btn = document.querySelector('.eq-group-btn[data-gi="' + gi + '"]');
-    const body = document.getElementById('eq-group-body-' + gi);
-    if (body && body.hidden) { body.hidden = false; if (btn) btn.setAttribute('aria-expanded', 'true'); }
-    if (btn) btn.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const tile = document.querySelector('.eq-tile[data-gi="' + gi + '"]');
+    if (tile && !tile.classList.contains('active')) tile.click();
+    if (tile) tile.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function abrirPessoa(p) {
@@ -3030,12 +3108,14 @@
       document.querySelectorAll('#law-filters .cat-card').forEach(c => c.classList.remove('active'));
       card.classList.add('active');
       currentCat = card.dataset.cat;
+      currentTipo = null;
       renderLaws();
       document.getElementById('law-list-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
   document.getElementById('law-search').addEventListener('input', (e) => {
     currentQuery = e.target.value;
+    if (!currentQuery) currentTipo = null;
     renderLaws();
   });
 
@@ -3046,6 +3126,7 @@
     document.querySelectorAll('#law-filters .cat-card').forEach(c => c.classList.remove('active'));
     document.querySelector('#law-filters .cat-card[data-cat="all"]').classList.add('active');
     currentCat = 'all';
+    currentTipo = null;
 
     document.getElementById('law-search').value = value;
     currentQuery = value;
@@ -3303,10 +3384,10 @@
       });
     });
     const vistos = new Set();
-    document.querySelectorAll('.cat-card[data-view]').forEach(c => {
+    document.querySelectorAll('.cat-card[data-view], .suporte-hub-btn[data-view]').forEach(c => {
       const v = c.dataset.view;
       if (orgs.includes(v)) return;
-      const t = c.querySelector('.cat-label').textContent.trim();
+      const t = (c.querySelector('.cat-label') || c.querySelector('.suporte-hub-label')).textContent.trim();
       const chave = v + '|' + t;
       if (vistos.has(chave)) return;
       vistos.add(chave);
