@@ -990,6 +990,10 @@
             <span class="suporte-hub-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><circle cx="12" cy="9.5" r="3"/><path d="M8 17c.5-2 2-3 4-3s3.5 1 4 3"/></svg></span>
             <span class="suporte-hub-label">CAGEC</span>
           </button>
+          <button type="button" class="suporte-hub-btn" data-sub="gestao" style="--ic-bg:#FBE3E7; --ic-fg:#8C1C32;">
+            <span class="suporte-hub-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="suporte-hub-label">Gestão SCCP</span>
+          </button>
         </div>
 
         <div id="suporte-normatizacao" style="display:none;">
@@ -1044,6 +1048,25 @@
             <div class="cat-ic" style="--ic-bg:#F0E9FB; --ic-fg:#5B2A86;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div>
             <div><div class="link-title">Manual do CAGEC</div><div class="link-sub">manual.portalcagec.mg.gov.br ↗</div></div>
           </a>
+        </div>
+
+        <div id="suporte-gestao" style="display:none;">
+          <button type="button" class="suporte-back-btn" data-voltar>← Voltar</button>
+          <div class="section">
+            <div class="section-head"><h2 class="section-title">Gestão SCCP</h2><span class="count">Área restrita</span></div>
+            <div class="cat-grid">
+              <div class="cat-card org-quick" data-view="contratos">
+                <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg></div>
+                <div class="cat-label">Contratos</div>
+                <div class="cat-count">Processos SEI, vigências e execução orçamentária</div>
+              </div>
+              <div class="cat-card org-quick" data-view="projetos">
+                <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></div>
+                <div class="cat-label">Projetos</div>
+                <div class="cat-count">Prazos, riscos por área e histórico de alterações</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1576,7 +1599,7 @@
   // A qual botão da barra global (Conecta SCCP) cada conteúdo pertence:
   // Gestão SCCP (Contratos/Projetos) é da Superintendência como um todo;
   // o resto do conteúdo de Conhecimento mora na aba Suporte.
-  const GT_AREA_BY_VIEW = { contratos: 'equipe', projetos: 'equipe' };
+  const GT_AREA_BY_VIEW = { contratos: 'suporte', projetos: 'suporte' };
   const GT_AREAS = new Set(['inicio', 'equipe', 'suporte']);
   function gtAreaFor(name) {
     if (GT_AREAS.has(name)) return name;
@@ -1629,7 +1652,7 @@
   });
 
   // Suporte: hub com 3 áreas (Normatização, SIGCON, CAGEC)
-  const SUPORTE_SUBS = ['normatizacao', 'sigcon', 'cagec'];
+  const SUPORTE_SUBS = ['normatizacao', 'sigcon', 'cagec', 'gestao'];
   function mostrarSuporteHub() {
     document.getElementById('suporte-hub').style.display = 'flex';
     SUPORTE_SUBS.forEach(s => { document.getElementById('suporte-' + s).style.display = 'none'; });
@@ -2675,23 +2698,6 @@
     }
   };
 
-  const EQ_GESTAO_HTML = `
-    <div class="section" style="margin-top:16px;">
-      <div class="section-head"><h2 class="section-title">Gestão SCCP</h2><span class="count">Área restrita</span></div>
-      <div class="cat-grid">
-        <div class="cat-card org-quick" data-view="contratos">
-          <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg></div>
-          <div class="cat-label">Contratos</div>
-          <div class="cat-count">Processos SEI, vigências e execução orçamentária</div>
-        </div>
-        <div class="cat-card org-quick" data-view="projetos">
-          <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></div>
-          <div class="cat-label">Projetos</div>
-          <div class="cat-count">Prazos, riscos por área e histórico de alterações</div>
-        </div>
-      </div>
-    </div>`;
-
   function renderEquipe() {
     const eq = EQUIPE_PUBLICA;
     document.getElementById('equipe-body').innerHTML = eq.grupos.map((g, gi) => {
@@ -2705,7 +2711,6 @@
         </button>
         <div class="eq-group-body" id="eq-group-body-${gi}" hidden>
           ${org ? org.p.map(t => `<p class="org-text">${esc(t)}</p>`).join('') + `<p class="org-source">Fonte: ${esc(org.fonte)}</p>` : ''}
-          ${sigla === 'SCCP' ? EQ_GESTAO_HTML : ''}
           <div class="eq-grid">
             ${g.pessoas.map((p, pi) => `
               <div class="eq-card" data-g="${gi}" data-p="${pi}">
@@ -2728,9 +2733,6 @@
     });
     document.querySelectorAll('.eq-card').forEach(card => {
       card.addEventListener('click', () => abrirPessoa(eq.grupos[+card.dataset.g].pessoas[+card.dataset.p]));
-    });
-    document.querySelectorAll('#equipe-body .org-quick[data-view]').forEach(card => {
-      card.addEventListener('click', () => goToView(card.dataset.view, card));
     });
   }
 
