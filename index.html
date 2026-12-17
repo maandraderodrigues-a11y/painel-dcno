@@ -370,6 +370,7 @@
   .gr-voltar { background: none; border: 0; padding: 6px 2px; color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
   .gr-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
   .gr-chip { border: 1px solid var(--border-strong); border-radius: 100px; padding: 5px 12px; background: var(--surface); color: var(--ink-primary); font: inherit; font-size: 13px; cursor: pointer; }
+  .gr-chip.active { background: var(--accent-soft-bg); border-color: var(--accent); font-weight: 700; }
   .gr-travas { display: grid; gap: 10px; min-width: 0; }
   .gr-vazio { padding: 18px 4px 8px; font-size: 14px; color: var(--ink-secondary); }
   .gr-lock { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 10px; }
@@ -625,6 +626,7 @@
     transition: background .15s ease, border-color .15s ease;
   }
   .law-type-btn:hover { background: var(--surface-2); border-color: var(--accent); }
+  .law-type-btn.active { background: var(--accent-soft-bg); border-color: var(--accent); }
   .law-type-btn .law-type-n { font-weight: 700; color: var(--ink-muted); font-size: 11.5px; }
   .law-voltar-btn {
     display: inline-flex; align-items: center; gap: 6px; background: none; border: 0;
@@ -1176,6 +1178,14 @@
           <div class="search-box search-box-elevated" style="max-width:none; margin-bottom:14px;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
             <input type="text" placeholder="Buscar por assunto, tipo de problema ou palavra da resposta…" id="chamado-search">
+          </div>
+          <div class="section">
+            <div class="section-head"><h2 class="section-title">Ano</h2></div>
+            <div class="gr-chips" id="chamado-filtro-ano"></div>
+          </div>
+          <div class="section">
+            <div class="section-head"><h2 class="section-title">Tipo de chamado</h2></div>
+            <div class="law-type-list" id="chamado-filtro-tipo"></div>
           </div>
           <div class="law-grid" id="chamado-list"></div>
           <p class="law-note" id="chamado-count"></p>
@@ -1823,41 +1833,112 @@
     document.body.style.overflow = 'hidden';
     $('ch-m-x').focus();
   }
+  // Filtros (ano / tipo) — nada fica visível até escolher um filtro ou buscar, pra tela não ficar pesada
+  let currentChamadoAno = null;
+  let currentChamadoTipo = null;
+  let chamadoVocab = null, chamadoVocabChave = '';
+  const CHAMADO_LIMITE = 150;
+
+  function chamadoItensBusca() {
+    return indice('chamados-local', CHAMADOS, () => CHAMADOS.map(c => ({
+      t: c.subject || '(sem assunto)',
+      m: c.date ? c.date.split('-').reverse().join('/') : '',
+      x: [c.type, c.institution, c.municipio, c.question, c.answer].filter(Boolean).join(' '),
+      _c: c,
+    })));
+  }
+
+  function montarFiltrosChamados() {
+    const anos = [...new Set(CHAMADOS.map(c => (c.date || '').slice(0, 4)).filter(Boolean))].sort((a, b) => b - a);
+    const tipos = [...new Set(CHAMADOS.map(c => c.type).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    document.getElementById('chamado-filtro-ano').innerHTML = anos.map(a => `<button type="button" class="gr-chip" data-ano="${a}">${a}</button>`).join('');
+    document.getElementById('chamado-filtro-tipo').innerHTML = tipos.map(t => `<button type="button" class="law-type-btn" data-tipo="${esc(t)}">${esc(t)}</button>`).join('');
+    document.querySelectorAll('#chamado-filtro-ano .gr-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ativo = btn.classList.contains('active');
+        document.querySelectorAll('#chamado-filtro-ano .gr-chip').forEach(b => b.classList.remove('active'));
+        currentChamadoAno = ativo ? null : btn.dataset.ano;
+        if (!ativo) btn.classList.add('active');
+        renderChamados(document.getElementById('chamado-search').value);
+      });
+    });
+    document.querySelectorAll('#chamado-filtro-tipo .law-type-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ativo = btn.classList.contains('active');
+        document.querySelectorAll('#chamado-filtro-tipo .law-type-btn').forEach(b => b.classList.remove('active'));
+        currentChamadoTipo = ativo ? null : btn.dataset.tipo;
+        if (!ativo) btn.classList.add('active');
+        renderChamados(document.getElementById('chamado-search').value);
+      });
+    });
+  }
+
+  function chamadoRowHTML(c, tituloHTML, trechoHTML) {
+    const orgBadge = (c.institution || c.municipio) ? ' · ' + esc([c.institution, c.municipio].filter(Boolean).join(' · ')) : '';
+    return `
+      <button type="button" class="law-row" data-id="${esc(String(c.id))}">
+        <span class="law-row-title"><span class="law-tag cat-decreto" style="margin-right:8px;">${esc(c.type || '')}</span>${tituloHTML}</span>
+        <span class="law-row-meta">#${esc(String(c.id))} · ${esc(c.date || '')}${orgBadge}</span>
+        ${trechoHTML ? `<span class="law-row-meta" style="flex-basis:100%; white-space:normal;">${trechoHTML}</span>` : ''}
+      </button>`;
+  }
+
+  function ligarCliquesChamado(list, mapaPorId) {
+    list.querySelectorAll('.law-row[data-id]').forEach(row => {
+      row.addEventListener('click', () => abrirChamado(mapaPorId[row.dataset.id]));
+    });
+  }
+
   function renderChamados(query) {
     const list = document.getElementById('chamado-list');
     const countEl = document.getElementById('chamado-count');
-    const qs = palavrasDe(query);
-    const filtered = CHAMADOS.filter(c => {
-      if (!qs.length) return true;
-      textoBusca(c, '_h', x => x.subject + ' ' + x.type + ' ' + (x.institution||'') + ' ' + (x.municipio||'') + ' ' + x.question + ' ' + x.answer);
-      return qs.every(w => contemPalavra(c, '_h', w));
-    });
-    list.innerHTML = '';
-    filtered.forEach(c => {
-      const card = document.createElement('div');
-      card.className = 'chamado-card chamado-card--click';
-      card.tabIndex = 0;
-      card.setAttribute('role', 'button');
-      card.setAttribute('aria-label', 'Abrir texto completo do chamado ' + c.id);
-      card.addEventListener('click', () => abrirChamado(c));
-      card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirChamado(c); } });
-      const orgBadge = (c.institution || c.municipio)
-        ? '<span class="chamado-org">🏛 ' + esc(c.institution || '') + (c.institution && c.municipio ? ' · ' : '') + esc(c.municipio || '') + '</span>'
-        : '';
-      card.innerHTML =
-        '<div class="chamado-head">' +
-          '<span class="law-tag cat-decreto">' + esc(c.type) + '</span>' +
-          orgBadge +
-          '<span class="chamado-id">#' + esc(c.id) + ' · ' + esc(c.date) + '</span>' +
-        '</div>' +
-        '<p class="chamado-subject">' + esc(c.subject) + '</p>' +
-        '<div class="chamado-qa">' +
-          '<div><div class="chamado-qa-label">Pergunta</div><div class="chamado-qa-text">' + esc(c.question) + '</div></div>' +
-          '<div><div class="chamado-qa-label">Resposta</div><div class="chamado-qa-text answer">' + esc(c.answer) + '</div></div>' +
-        '</div>';
-      list.appendChild(card);
-    });
-    countEl.textContent = filtered.length + ' de ' + CHAMADOS.length + ' chamados reais nesta amostra (de 70 mil processados).';
+    list.className = 'law-list-plain';
+    const q = (query || '').trim();
+
+    let base = CHAMADOS;
+    if (currentChamadoAno) base = base.filter(c => (c.date || '').startsWith(currentChamadoAno));
+    if (currentChamadoTipo) base = base.filter(c => c.type === currentChamadoTipo);
+
+    if (!q) {
+      if (!currentChamadoAno && !currentChamadoTipo) {
+        list.innerHTML = '';
+        countEl.textContent = 'Escolha um ano, um tipo de chamado acima, ou busque por palavra-chave, para ver os chamados (' + CHAMADOS.length + ' no total).';
+        return;
+      }
+      const mostrar = base.slice(0, CHAMADO_LIMITE);
+      list.innerHTML = mostrar.length ? mostrar.map(c => chamadoRowHTML(c, esc(c.subject || '(sem assunto)'), '')).join('')
+        : '<p class="law-note">Nenhum chamado encontrado com esse filtro.</p>';
+      const mapa = {}; mostrar.forEach(c => mapa[c.id] = c);
+      ligarCliquesChamado(list, mapa);
+      countEl.textContent = mostrar.length + ' de ' + base.length + ' chamados' + (base.length > CHAMADO_LIMITE ? ' (mostrando os ' + CHAMADO_LIMITE + ' mais recentes — refine com a busca para ver outros)' : '') + '.';
+      return;
+    }
+
+    // Com busca: mesmo motor "inteligente" do site (corrige erro de digitação e entende contexto/sinônimo),
+    // rodando só sobre os chamados do filtro escolhido.
+    const itensTodos = chamadoItensBusca();
+    const mapaItens = {}; itensTodos.forEach(it => mapaItens[it._c.id] = it);
+    const itensBase = base.map(c => mapaItens[c.id]);
+    const chave = itensBase.length + '|' + q;
+    if (chave !== chamadoVocabChave) { chamadoVocab = vocabularioDe(itensBase.map(it => it.h)); chamadoVocabChave = chave; }
+    const c = interpretar(q, chamadoVocab);
+    let resultados = procurar(itensBase, c, 0);
+    let parecidos = false;
+    if (!resultados.length) {
+      const minimo = minimoParecido(c);
+      if (minimo) { resultados = procurar(itensBase, c, minimo); parecidos = true; }
+    }
+    const mostrar = resultados.slice(0, CHAMADO_LIMITE);
+    list.innerHTML = mostrar.length ? mostrar.map(r => chamadoRowHTML(r.it._c, destacar(r.it.t, c.marcar), (() => {
+      const snip = trecho(r.it.x, c.marcar);
+      return snip ? destacar(snip, c.marcar) : '';
+    })())).join('') : '<p class="law-note">Não encontrei nada para “' + esc(q) + '”.</p>';
+    const mapa = {}; mostrar.forEach(r => mapa[r.it._c.id] = r.it._c);
+    ligarCliquesChamado(list, mapa);
+    let resumo = mostrar.length + ' de ' + resultados.length + ' chamados';
+    if (c.corrigido) resumo += ' · mostrando resultados para “' + esc(c.corrigido) + '”';
+    if (parecidos) resumo += ' · não achei todas as palavras, veja resultados parecidos';
+    countEl.textContent = resumo + '.';
   }
   document.getElementById('chamado-search').addEventListener('input', (e) => renderChamados(e.target.value));
 
@@ -1891,6 +1972,7 @@
       CHAMADOS = JSON.parse(json);
       document.getElementById('chamado-lock').style.display = 'none';
       document.getElementById('chamado-content').style.display = 'block';
+      montarFiltrosChamados();
       renderChamados('');
     } catch (e) {
       statusEl.textContent = '';
