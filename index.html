@@ -804,8 +804,19 @@
   .gloss-grid b { display: block; font-size: 12px; margin-bottom: 2px; }
   .gloss-grid span { font-size: 11.5px; color: var(--ink-secondary); line-height: 1.4; }
 
-  .eq-group { margin-bottom: 26px; }
-  .eq-group-title { font-size: 15px; font-weight: 800; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); }
+  .eq-group { margin-bottom: 14px; }
+  .eq-group-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 14px 18px; font-family: inherit; cursor: pointer; text-align: left;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .eq-group-btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
+  .eq-group-btn .chev { transition: transform .2s ease; flex-shrink: 0; }
+  .eq-group-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  .eq-group-title { font-size: 15px; font-weight: 800; margin: 0; }
+  .eq-group-body { padding: 16px 2px 8px; }
+  .eq-group-body[hidden] { display: none; }
   .eq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
   .eq-card {
     display: flex; flex-direction: column; align-items: center; text-align: center;
@@ -910,11 +921,7 @@
     <nav class="gt-menu" id="gt-menu" aria-label="Áreas do Conecta SCCP">
       <button type="button" class="gt-link active" data-gview="inicio">Início</button>
       <button type="button" class="gt-link" data-gview="equipe">Equipe</button>
-      <button type="button" class="gt-link" data-gview="dcgc">DCGC</button>
-      <button type="button" class="gt-link" data-gview="dcgpt">DCGPT</button>
-      <button type="button" class="gt-link" data-gview="dcno">DCNO</button>
       <button type="button" class="gt-link" data-gview="suporte">Suporte</button>
-      <button type="button" class="gt-link" data-gview="sccp">SCCP</button>
     </nav>
   </div>
   <button type="button" class="gt-brand" id="gt-home-btn" aria-label="Início do Conecta SCCP">
@@ -960,86 +967,6 @@
             </div>
           </div>
         </section>
-      </div>
-
-      <!-- VIEW: SCCP (apresentação da Superintendência) -->
-      <div class="view" id="view-sccp">
-        <div class="page-head">
-          <span class="page-eyebrow">Superintendência</span>
-          <h1 class="page-title">Superintendência Central de Convênios e Parcerias</h1>
-          <p class="page-sub">Como a SCCP se organiza e o que cada diretoria faz, conforme o Decreto nº 49.110/2025.</p>
-        </div>
-        <button type="button" class="org-reveal-btn" data-target="orgtext-sccp" aria-expanded="false">
-          Conheça a SCCP
-          <svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="org-text-wrap" id="orgtext-sccp" hidden>
-          <p class="org-text">A Superintendência Central de Convênios e Parcerias (SCCP) é a referência do Estado para as parcerias que envolvem saída de recursos. Ela coordena e apoia os órgãos estaduais e seus parceiros na gestão de convênios de saída, termos de fomento, termos de colaboração, acordos de cooperação e contratos de gestão com serviços sociais autônomos.</p>
-          <p class="org-text">Para isso, propõe diretrizes (em parceria com a AGE e a CGE), pede informações e orienta os órgãos que executam esses instrumentos, incentiva a participação e o controle social e define as regras dos dois sistemas que sustentam esse trabalho: o Sigcon-MG – Módulo Saída e o Cadastro Geral de Convenentes (Cagec), inclusive quanto à proteção dos dados pessoais. Também ajuda a Superintendência Central de Emendas Parlamentares a criar normas, processos e ferramentas para executar as emendas.</p>
-          <p class="org-source">Fonte: Decreto nº 49.110, de 10/10/2025 (dispõe sobre a organização da Secretaria de Estado de Governo), Art. 11.</p>
-        </div>
-
-        <div class="section">
-          <div class="section-head"><h2 class="section-title">As três diretorias</h2></div>
-          <div class="cat-grid cat-grid-3">
-            <div class="cat-card org-quick" data-view="dcno">
-              <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 3 7v2a9 9 0 0 0 18 0V7z"/><path d="M12 11v6"/></svg></div>
-              <div class="cat-label">DCNO</div>
-              <div class="cat-count">Normas, jurisprudência, manuais e capacitações</div>
-            </div>
-            <div class="cat-card org-quick" data-view="dcgpt">
-              <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6a8 3 0 0 0 16 0V5"/><path d="M4 11v6a8 3 0 0 0 16 0v-6"/></svg></div>
-              <div class="cat-label">DCGPT</div>
-              <div class="cat-count">Sigcon-MG e Cagec</div>
-            </div>
-            <div class="cat-card org-quick" data-view="dcgc">
-              <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8.5" cy="11.5" r="2"/><path d="M5.5 16c.5-1.8 1.9-2.5 3-2.5s2.5.7 3 2.5"/><path d="M14 9.5h5M14 13h5"/></svg></div>
-              <div class="cat-label">DCGC</div>
-              <div class="cat-count">Cadastro de convenentes (Cagec)</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="section">
-          <div class="section-head"><h2 class="section-title">Gestão SCCP</h2><span class="count">Área restrita</span></div>
-          <div class="cat-grid">
-            <div class="cat-card org-quick" data-view="contratos">
-              <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg></div>
-              <div class="cat-label">Contratos</div>
-              <div class="cat-count">Processos SEI, vigências e execução orçamentária</div>
-            </div>
-            <div class="cat-card org-quick" data-view="projetos">
-              <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></div>
-              <div class="cat-label">Projetos</div>
-              <div class="cat-count">Prazos, riscos por área e histórico de alterações</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- VIEW: DCNO (apresentação da diretoria + acesso ao conteúdo já existente) -->
-      <div class="view" id="view-dcno">
-        <div class="page-head">
-          <span class="page-eyebrow">Diretoria · SCCP</span>
-          <h1 class="page-title">Diretoria Central de Normatização e Otimização</h1>
-          <p class="page-sub">Quem cuida das regras de convênios e parcerias no Estado, conforme o Decreto nº 49.110/2025.</p>
-        </div>
-        <button type="button" class="org-reveal-btn" data-target="orgtext-dcno" aria-expanded="false">
-          Conheça a DCNO
-          <svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="org-text-wrap" id="orgtext-dcno" hidden>
-          <p class="org-text">A Diretoria Central de Normatização e Otimização (DCNO) cuida das regras. Ela propõe as normas sobre convênios e parcerias, acompanha as decisões dos tribunais e a legislação de outros entes da federação e faz estudos para melhorar a forma como o Estado celebra e acompanha essas parcerias.</p>
-          <p class="org-text">É também quem orienta tecnicamente todas as etapas, da assinatura à prestação de contas, escreve e atualiza os manuais e propõe capacitações para servidores e parceiros. Além disso, apoia a AGE na cobrança de valores quando a prestação de contas aponta dano ao erário e propõe normas, processos e ferramentas para a execução das emendas parlamentares.</p>
-          <p class="org-source">Fonte: Decreto nº 49.110, de 10/10/2025 (dispõe sobre a organização da Secretaria de Estado de Governo), Art. 12.</p>
-        </div>
-        <div class="placeholder-box">
-          <div class="placeholder-ic">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
-          </div>
-          <h2>Conteúdo em construção</h2>
-          <p>O conteúdo de conhecimento da DCNO (legislação, jurisprudência, manuais, modelos, pareceres, chamados, capacitações e perguntas frequentes) está agora na aba Suporte.</p>
-        </div>
       </div>
 
       <!-- VIEW: SUPORTE -->
@@ -1117,56 +1044,6 @@
             <div class="cat-ic" style="--ic-bg:#F0E9FB; --ic-fg:#5B2A86;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div>
             <div><div class="link-title">Manual do CAGEC</div><div class="link-sub">manual.portalcagec.mg.gov.br ↗</div></div>
           </a>
-        </div>
-      </div>
-
-      <!-- VIEW: DCGPT (em construção) -->
-      <div class="view" id="view-dcgpt">
-        <div class="page-head">
-          <span class="page-eyebrow">Diretoria · SCCP</span>
-          <h1 class="page-title">Diretoria Central de Governança de Plataformas Tecnológicas</h1>
-          <p class="page-sub">Quem cuida da tecnologia dos sistemas de convênios e parcerias, conforme o Decreto nº 49.110/2025.</p>
-        </div>
-        <button type="button" class="org-reveal-btn" data-target="orgtext-dcgpt" aria-expanded="false">
-          Conheça a DCGPT
-          <svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="org-text-wrap" id="orgtext-dcgpt" hidden>
-          <p class="org-text">A Diretoria Central de Governança de Plataformas Tecnológicas (DCGPT) cuida da tecnologia. Ela é responsável pelos sistemas usados nos convênios e parcerias, o Sigcon-MG – Módulo Saída e o Cagec, e trabalha para que fiquem cada vez mais fáceis de usar.</p>
-          <p class="org-text">Também propõe as regras de gestão dos dados desses sistemas, produz e divulga informações sobre os convênios e parcerias a partir desses dados, escreve os manuais dos sistemas junto com a DCNO e a DCGC e implanta novas tecnologias que ampliam a participação e o controle social.</p>
-          <p class="org-source">Fonte: Decreto nº 49.110, de 10/10/2025 (dispõe sobre a organização da Secretaria de Estado de Governo), Art. 14.</p>
-        </div>
-        <div class="placeholder-box">
-          <div class="placeholder-ic">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
-          </div>
-          <h2>Conteúdo em construção</h2>
-          <p>O conteúdo específico da DCGPT entra numa próxima etapa. A navegação e o layout já estão prontos para recebê-lo.</p>
-        </div>
-      </div>
-
-      <!-- VIEW: DCGC (em construção) -->
-      <div class="view" id="view-dcgc">
-        <div class="page-head">
-          <span class="page-eyebrow">Diretoria · SCCP</span>
-          <h1 class="page-title">Diretoria Central de Gestão de Cadastros</h1>
-          <p class="page-sub">Quem cuida do cadastro de quem firma parceria com o Estado, conforme o Decreto nº 49.110/2025.</p>
-        </div>
-        <button type="button" class="org-reveal-btn" data-target="orgtext-dcgc" aria-expanded="false">
-          Conheça a DCGC
-          <svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="org-text-wrap" id="orgtext-dcgc" hidden>
-          <p class="org-text">A Diretoria Central de Gestão de Cadastros (DCGC) é a porta de entrada de quem quer firmar parceria com o Estado. Ela define como prefeituras, entidades e organizações se registram no Cagec e mantém esse cadastro atualizado com os documentos que elas apresentam, mostrando com transparência se cada uma está em situação regular. Esse cadastro vale também para os repasses do Fundo Estadual de Saúde e do Fundo Estadual de Assistência Social.</p>
-          <p class="org-text">A DCGC também atende os usuários dos serviços da SCCP, ensina servidores e parceiros a usar o Sigcon-MG – Módulo Saída e o Cagec, disponibiliza aos órgãos a documentação necessária para assinar os instrumentos e confere as informações lançadas no Sigcon antes de cada assinatura ou alteração.</p>
-          <p class="org-source">Fonte: Decreto nº 49.110, de 10/10/2025 (dispõe sobre a organização da Secretaria de Estado de Governo), Art. 13.</p>
-        </div>
-        <div class="placeholder-box">
-          <div class="placeholder-ic">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
-          </div>
-          <h2>Conteúdo em construção</h2>
-          <p>O conteúdo específico da DCGC entra numa próxima etapa. A navegação e o layout já estão prontos para recebê-lo.</p>
         </div>
       </div>
 
@@ -1699,8 +1576,8 @@
   // A qual botão da barra global (Conecta SCCP) cada conteúdo pertence:
   // Gestão SCCP (Contratos/Projetos) é da Superintendência como um todo;
   // o resto do conteúdo de Conhecimento mora na aba Suporte.
-  const GT_AREA_BY_VIEW = { contratos: 'sccp', projetos: 'sccp' };
-  const GT_AREAS = new Set(['inicio', 'equipe', 'sccp', 'dcno', 'dcgpt', 'dcgc', 'suporte']);
+  const GT_AREA_BY_VIEW = { contratos: 'equipe', projetos: 'equipe' };
+  const GT_AREAS = new Set(['inicio', 'equipe', 'suporte']);
   function gtAreaFor(name) {
     if (GT_AREAS.has(name)) return name;
     return GT_AREA_BY_VIEW[name] || 'suporte';
@@ -2765,24 +2642,107 @@
     document.getElementById('historico-count').textContent = `${Math.min(total, 300)} de ${total} alteração(ões)${total > 300 ? ' (mostrando as 300 mais recentes — refine o período ou a busca)' : ''}.`;
   }
 
+  // Texto de apresentação de cada setor (vinha das antigas abas DCGC/DCGPT/DCNO/SCCP,
+  // hoje reunidas aqui dentro do botão expansível de cada equipe).
+  const EQ_ORG_TEXTS = {
+    SCCP: {
+      p: [
+        'A Superintendência Central de Convênios e Parcerias (SCCP) é a referência do Estado para as parcerias que envolvem saída de recursos. Ela coordena e apoia os órgãos estaduais e seus parceiros na gestão de convênios de saída, termos de fomento, termos de colaboração, acordos de cooperação e contratos de gestão com serviços sociais autônomos.',
+        'Para isso, propõe diretrizes (em parceria com a AGE e a CGE), pede informações e orienta os órgãos que executam esses instrumentos, incentiva a participação e o controle social e define as regras dos dois sistemas que sustentam esse trabalho: o Sigcon-MG – Módulo Saída e o Cadastro Geral de Convenentes (Cagec), inclusive quanto à proteção dos dados pessoais. Também ajuda a Superintendência Central de Emendas Parlamentares a criar normas, processos e ferramentas para executar as emendas.'
+      ],
+      fonte: 'Decreto nº 49.110, de 10/10/2025 (dispõe sobre a organização da Secretaria de Estado de Governo), Art. 11.'
+    },
+    DCGC: {
+      p: [
+        'A Diretoria Central de Gestão de Cadastros (DCGC) é a porta de entrada de quem quer firmar parceria com o Estado. Ela define como prefeituras, entidades e organizações se registram no Cagec e mantém esse cadastro atualizado com os documentos que elas apresentam, mostrando com transparência se cada uma está em situação regular. Esse cadastro vale também para os repasses do Fundo Estadual de Saúde e do Fundo Estadual de Assistência Social.',
+        'A DCGC também atende os usuários dos serviços da SCCP, ensina servidores e parceiros a usar o Sigcon-MG – Módulo Saída e o Cagec, disponibiliza aos órgãos a documentação necessária para assinar os instrumentos e confere as informações lançadas no Sigcon antes de cada assinatura ou alteração.'
+      ],
+      fonte: 'Decreto nº 49.110, de 10/10/2025 (dispõe sobre a organização da Secretaria de Estado de Governo), Art. 13.'
+    },
+    DCGPT: {
+      p: [
+        'A Diretoria Central de Governança de Plataformas Tecnológicas (DCGPT) cuida da tecnologia. Ela é responsável pelos sistemas usados nos convênios e parcerias, o Sigcon-MG – Módulo Saída e o Cagec, e trabalha para que fiquem cada vez mais fáceis de usar.',
+        'Também propõe as regras de gestão dos dados desses sistemas, produz e divulga informações sobre os convênios e parcerias a partir desses dados, escreve os manuais dos sistemas junto com a DCNO e a DCGC e implanta novas tecnologias que ampliam a participação e o controle social.'
+      ],
+      fonte: 'Decreto nº 49.110, de 10/10/2025 (dispõe sobre a organização da Secretaria de Estado de Governo), Art. 14.'
+    },
+    DCNO: {
+      p: [
+        'A Diretoria Central de Normatização e Otimização (DCNO) cuida das regras. Ela propõe as normas sobre convênios e parcerias, acompanha as decisões dos tribunais e a legislação de outros entes da federação e faz estudos para melhorar a forma como o Estado celebra e acompanha essas parcerias.',
+        'É também quem orienta tecnicamente todas as etapas, da assinatura à prestação de contas, escreve e atualiza os manuais e propõe capacitações para servidores e parceiros. Além disso, apoia a AGE na cobrança de valores quando a prestação de contas aponta dano ao erário e propõe normas, processos e ferramentas para a execução das emendas parlamentares.'
+      ],
+      fonte: 'Decreto nº 49.110, de 10/10/2025 (dispõe sobre a organização da Secretaria de Estado de Governo), Art. 12.'
+    }
+  };
+
+  const EQ_GESTAO_HTML = `
+    <div class="section" style="margin-top:16px;">
+      <div class="section-head"><h2 class="section-title">Gestão SCCP</h2><span class="count">Área restrita</span></div>
+      <div class="cat-grid">
+        <div class="cat-card org-quick" data-view="contratos">
+          <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg></div>
+          <div class="cat-label">Contratos</div>
+          <div class="cat-count">Processos SEI, vigências e execução orçamentária</div>
+        </div>
+        <div class="cat-card org-quick" data-view="projetos">
+          <div class="cat-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></div>
+          <div class="cat-label">Projetos</div>
+          <div class="cat-count">Prazos, riscos por área e histórico de alterações</div>
+        </div>
+      </div>
+    </div>`;
+
   function renderEquipe() {
     const eq = EQUIPE_PUBLICA;
-    document.getElementById('equipe-body').innerHTML = eq.grupos.map((g, gi) => `
+    document.getElementById('equipe-body').innerHTML = eq.grupos.map((g, gi) => {
+      const sigla = g.titulo.split(' — ')[0].trim();
+      const org = EQ_ORG_TEXTS[sigla];
+      return `
       <div class="eq-group">
-        <h3 class="eq-group-title">${esc(g.titulo)}</h3>
-        <div class="eq-grid">
-          ${g.pessoas.map((p, pi) => `
-            <div class="eq-card" data-g="${gi}" data-p="${pi}">
-              <img class="eq-photo" src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy">
-              <div class="eq-name">${esc(p.nome)}</div>
-              ${p.cargo ? `<div class="eq-role">${esc(p.cargo)}</div>` : ''}
-            </div>`).join('')}
+        <button type="button" class="eq-group-btn" data-gi="${gi}" aria-expanded="false">
+          <span class="eq-group-title">${esc(g.titulo)}</span>
+          <svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="eq-group-body" id="eq-group-body-${gi}" hidden>
+          ${org ? org.p.map(t => `<p class="org-text">${esc(t)}</p>`).join('') + `<p class="org-source">Fonte: ${esc(org.fonte)}</p>` : ''}
+          ${sigla === 'SCCP' ? EQ_GESTAO_HTML : ''}
+          <div class="eq-grid">
+            ${g.pessoas.map((p, pi) => `
+              <div class="eq-card" data-g="${gi}" data-p="${pi}">
+                <img class="eq-photo" src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy">
+                <div class="eq-name">${esc(p.nome)}</div>
+                ${p.cargo ? `<div class="eq-role">${esc(p.cargo)}</div>` : ''}
+              </div>`).join('')}
+          </div>
         </div>
-      </div>`).join('');
+      </div>`;
+    }).join('');
     document.getElementById('equipe-fonte').textContent = eq.fonte ? `Fonte: ${eq.fonte}` : '';
+    document.querySelectorAll('.eq-group-btn[data-gi]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const body = document.getElementById('eq-group-body-' + btn.dataset.gi);
+        const abrindo = body.hidden;
+        body.hidden = !abrindo;
+        btn.setAttribute('aria-expanded', String(abrindo));
+      });
+    });
     document.querySelectorAll('.eq-card').forEach(card => {
       card.addEventListener('click', () => abrirPessoa(eq.grupos[+card.dataset.g].pessoas[+card.dataset.p]));
     });
+    document.querySelectorAll('#equipe-body .org-quick[data-view]').forEach(card => {
+      card.addEventListener('click', () => goToView(card.dataset.view, card));
+    });
+  }
+
+  // Abre a aba Equipe já com o botão do setor pedido expandido (usado pela busca do site).
+  function abrirSetorEquipe(sigla) {
+    goToView('equipe');
+    const gi = EQUIPE_PUBLICA.grupos.findIndex(g => g.titulo.split(' — ')[0].trim() === sigla);
+    if (gi < 0) return;
+    const btn = document.querySelector('.eq-group-btn[data-gi="' + gi + '"]');
+    const body = document.getElementById('eq-group-body-' + gi);
+    if (body && body.hidden) { body.hidden = false; if (btn) btn.setAttribute('aria-expanded', 'true'); }
+    if (btn) btn.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function abrirPessoa(p) {
@@ -3321,7 +3281,7 @@
 
   function itensSecoes() {
     const out = [];
-    const orgs = ['sccp', 'dcno', 'dcgpt', 'dcgc', 'suporte'];
+    const orgs = ['suporte'];
     orgs.forEach(v => {
       const el = document.getElementById('view-' + v);
       if (!el) return;
@@ -3330,6 +3290,14 @@
         m: el.querySelector('.page-eyebrow').textContent.trim(),
         x: [...el.querySelectorAll('.page-sub, .org-text')].map(n => n.textContent.trim()).join(' '),
         abrir: () => goToView(v),
+      });
+    });
+    Object.keys(EQ_ORG_TEXTS).forEach(sigla => {
+      out.push({
+        t: sigla,
+        m: 'Equipe · Setor',
+        x: EQ_ORG_TEXTS[sigla].p.join(' '),
+        abrir: () => abrirSetorEquipe(sigla),
       });
     });
     const vistos = new Set();
