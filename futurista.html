@@ -510,6 +510,43 @@
   }
   :root[data-theme="dark"] ::selection { background: rgba(255,45,85,0.35); color: #fff; }
 
+  /* Fundo "constelação" da tela inicial (Márcio, 29/12) — fica atrás do selo e do quadro de vidro */
+  #stage-constelacao {
+    position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    pointer-events: none; z-index: 0; opacity: 0; transition: opacity .4s ease;
+  }
+  :root[data-theme="dark"] #stage-constelacao { opacity: 1; }
+  .selo-wrap { z-index: 1; perspective: 900px; }
+
+  /* Selo com profundidade por toque/perspectiva, sem o mosaico de triângulos (Márcio, 29/12) */
+  :root[data-theme="dark"] .selo-wrap::before {
+    content: ''; position: absolute; inset: -8%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,255,0.16), transparent 70%);
+    filter: blur(20px); z-index: -1;
+  }
+  :root[data-theme="dark"] .selo-img {
+    transition: transform .25s ease-out, filter .25s ease;
+    filter: drop-shadow(0 20px 36px rgba(0,0,0,0.65)) drop-shadow(0 0 40px rgba(255,45,85,0.2));
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  /* Ícones com roupagem tecnológica — mesmos ícones, moldura hexagonal com brilho neon (Márcio, 29/12) */
+  :root[data-theme="dark"] .cat-ic, :root[data-theme="dark"] .suporte-hub-ic {
+    background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(0,0,0,0.3));
+    border: 1.5px solid var(--ic-fg, var(--accent-2));
+    box-shadow: 0 0 14px var(--ic-fg, var(--accent-2)), inset 0 0 12px rgba(255,255,255,0.05);
+    clip-path: polygon(16% 0%, 84% 0%, 100% 16%, 100% 84%, 84% 100%, 16% 100%, 0% 84%, 0% 16%);
+  }
+  :root[data-theme="dark"] .cat-ic svg, :root[data-theme="dark"] .suporte-hub-ic svg {
+    stroke-width: 1.3; filter: drop-shadow(0 0 3px currentColor);
+  }
+  :root[data-theme="dark"] .cat-card.active .cat-ic {
+    background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(0,0,0,0.35));
+    border-color: var(--accent); color: var(--accent);
+    box-shadow: 0 0 20px var(--accent), inset 0 0 14px rgba(255,255,255,0.08);
+  }
+
   /* FAQ */
   .faq-list { display: flex; flex-direction: column; gap: 8px; }
   .faq-item {
@@ -1020,6 +1057,7 @@
       <!-- VIEW: INÍCIO — selo da SCCP em triângulos 3D ao fundo + quadro de vidro -->
       <div class="view active" id="view-inicio">
         <section class="stage" id="stage">
+          <canvas id="stage-constelacao" aria-hidden="true"></canvas>
           <div class="selo-wrap" id="selo-wrap">
             <img class="selo-img" id="stage-fallback" alt="Selo da SCCP">
             <canvas class="stage-3d" id="stage-3d" aria-hidden="true"></canvas>
@@ -3799,6 +3837,89 @@
 
   // Reserva da tela inicial: o selo estático (mesma imagem da barra), caso o 3D não carregue.
   document.getElementById('stage-fallback').src = 'assets/selo-carimbo.png';
+
+  // Profundidade do selo por toque/mouse (preview futurista, Márcio 29/12) — sem triângulos,
+  // só uma leve inclinação 3D via CSS, reagindo à posição do ponteiro.
+  (function tiltSelo() {
+    const wrap = document.getElementById('selo-wrap');
+    const img = document.getElementById('stage-fallback');
+    if (!wrap || !img || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const maxTilt = 14;
+    wrap.addEventListener('mousemove', (e) => {
+      const r = wrap.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      img.style.transform = 'rotateX(' + (-py * maxTilt).toFixed(2) + 'deg) rotateY(' + (px * maxTilt).toFixed(2) + 'deg) scale(1.04)';
+    });
+    wrap.addEventListener('mouseleave', () => { img.style.transform = ''; });
+  })();
+
+  // Fundo "constelação" da tela inicial (preview futurista, Márcio 29/12) — pontos que se
+  // ligam quando próximos e reagem ao ponteiro, atrás do selo e do quadro de vidro.
+  (function constelacao() {
+    const canvas = document.getElementById('stage-constelacao');
+    const stageEl2 = document.getElementById('stage');
+    if (!canvas || !stageEl2) return;
+    const ctx = canvas.getContext('2d');
+    const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), pontos = [];
+    const N = 70, LIGACAO_D = 140, MOUSE_R = 150;
+    const mouse = { x: null, y: null };
+
+    function dimensionar() {
+      w = stageEl2.clientWidth; h = stageEl2.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function criarPontos() {
+      pontos = Array.from({ length: N }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+      }));
+    }
+    function passo() {
+      ctx.clearRect(0, 0, w, h);
+      pontos.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+      });
+      for (let i = 0; i < pontos.length; i++) {
+        for (let j = i + 1; j < pontos.length; j++) {
+          const a = pontos[i], b = pontos[j];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < LIGACAO_D) {
+            ctx.strokeStyle = 'rgba(0,229,255,' + (0.16 * (1 - d / LIGACAO_D)).toFixed(3) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        if (mouse.x != null) {
+          const d = Math.hypot(pontos[i].x - mouse.x, pontos[i].y - mouse.y);
+          if (d < MOUSE_R) {
+            ctx.strokeStyle = 'rgba(255,45,85,' + (0.45 * (1 - d / MOUSE_R)).toFixed(3) + ')';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(pontos[i].x, pontos[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+          }
+        }
+      }
+      pontos.forEach(p => {
+        ctx.fillStyle = 'rgba(231,241,255,0.55)';
+        ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2); ctx.fill();
+      });
+      if (!reduzir) requestAnimationFrame(passo);
+    }
+    stageEl2.addEventListener('mousemove', (e) => {
+      const r = stageEl2.getBoundingClientRect();
+      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    });
+    stageEl2.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+    window.addEventListener('resize', dimensionar);
+    dimensionar();
+    criarPontos();
+    passo();
+  })();
 </script>
 
 <script type="module">
@@ -3817,7 +3938,9 @@ import * as T from './vendor/three.module.min.js';
 
 const stage = document.getElementById('selo-wrap');
 const cv = document.getElementById('stage-3d');
-if (stage && cv) {
+// Preview futurista (Márcio, 29/12): mosaico de triângulos desligado — o selo volta a ser
+// estático, com profundidade dada por CSS/toque (ver tiltSelo abaixo), não mais por prismas 3D.
+if (false && stage && cv) {
   try { iniciar(); }
   catch (e) { console.info('[selo3d] desligado:', e && e.message); }
 }
