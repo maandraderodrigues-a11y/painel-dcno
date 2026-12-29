@@ -35,6 +35,8 @@
     --accent-soft-bg: #fddcdc;
     --accent-soft-ink: #a8000f;
     --wine: #6b0010;
+    --accent-2: #0891b2;
+    --accent-2-soft: #e0f6fb;
 
     --shadow-sm: 0 1px 2px rgba(120,25,25,0.09);
     --shadow-md: 0 4px 16px rgba(120,25,25,0.12);
@@ -461,90 +463,92 @@
   .org-text-wrap[hidden] { display: none; }
   .global-topbar { box-shadow: 0 3px 0 #ffb612; }
 
-  /* ===== Visual futurista (preview, Márcio pediu em 29/12) ===== */
-  :root[data-theme="dark"] body {
-    background-image:
-      linear-gradient(var(--bg), var(--bg)),
-      repeating-linear-gradient(0deg, rgba(0,229,255,0.035) 0px, rgba(0,229,255,0.035) 1px, transparent 1px, transparent 42px),
-      repeating-linear-gradient(90deg, rgba(0,229,255,0.035) 0px, rgba(0,229,255,0.035) 1px, transparent 1px, transparent 42px),
-      radial-gradient(ellipse 60% 40% at 50% -5%, rgba(255,45,85,0.14), transparent 60%),
-      radial-gradient(ellipse 50% 35% at 100% 100%, rgba(0,229,255,0.10), transparent 60%);
-    background-attachment: fixed;
+  /* ===== Visual futurista (preview, Márcio pediu em 29/12 e 29/12-2) — vale nos dois temas ===== */
+  :root {
+    --ic-tile-bg-1: rgba(255,255,255,0.75);
+    --ic-tile-bg-2: rgba(255,255,255,0.35);
+    --fx-glow-1: rgba(227,6,19,0.3);
+    --fx-glow-2: rgba(8,145,178,0.22);
   }
-  :root[data-theme="dark"] .global-topbar {
-    box-shadow: 0 1px 0 rgba(0,229,255,0.3), 0 2px 14px rgba(0,229,255,0.12);
+  :root[data-theme="dark"] {
+    --ic-tile-bg-1: rgba(255,255,255,0.06);
+    --ic-tile-bg-2: rgba(0,0,0,0.3);
+    --fx-glow-1: rgba(255,45,85,0.45);
+    --fx-glow-2: rgba(0,229,255,0.3);
   }
-  :root[data-theme="dark"] .page-title,
-  :root[data-theme="dark"] .glass-title,
-  :root[data-theme="dark"] .section-title {
-    font-family: 'Orbitron', var(--font-ui);
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ic-tile-bg-1: rgba(255,255,255,0.06);
+      --ic-tile-bg-2: rgba(0,0,0,0.3);
+      --fx-glow-1: rgba(255,45,85,0.45);
+      --fx-glow-2: rgba(0,229,255,0.3);
+    }
   }
-  :root[data-theme="dark"] .page-title { letter-spacing: .01em; }
-  :root[data-theme="dark"] .section-title { font-size: 90%; letter-spacing: .01em; }
-  :root[data-theme="dark"] .glass-title {
-    filter: drop-shadow(0 0 18px rgba(255,45,85,0.35)) drop-shadow(0 0 34px rgba(0,229,255,0.18));
+  html, body { background: transparent; }
+  .global-topbar { box-shadow: 0 1px 0 var(--fx-glow-2), 0 2px 14px var(--accent-2-soft, var(--fx-glow-2)); }
+  .page-title, .glass-title, .section-title { font-family: 'Orbitron', var(--font-ui); }
+  .page-title { letter-spacing: .01em; }
+  .section-title { font-size: 90%; letter-spacing: .01em; }
+  .glass-title { filter: drop-shadow(0 0 18px var(--fx-glow-1)) drop-shadow(0 0 34px var(--fx-glow-2)); }
+  .btn-red { box-shadow: 0 0 0 1px var(--fx-glow-1) inset, 0 0 18px var(--fx-glow-1); }
+  .search-go { box-shadow: 0 0 20px var(--fx-glow-1); }
+  .cat-card, .suporte-hub-btn, .eq-tile,
+  .law-type-btn, .law-row, .gr-chip,
+  .eq-card, .suporte-link-card {
+    box-shadow: 0 0 0 1px var(--fx-glow-2);
   }
-  :root[data-theme="dark"] .btn-red {
-    box-shadow: 0 0 0 1px rgba(255,45,85,0.4) inset, 0 0 18px rgba(255,45,85,0.45);
+  .cat-card:hover, .suporte-hub-btn:hover, .eq-tile:hover,
+  .law-type-btn:hover, .law-row:hover, .eq-card:hover {
+    box-shadow: 0 0 0 1.5px var(--accent-2), 0 0 24px var(--fx-glow-2);
   }
-  :root[data-theme="dark"] .search-go { box-shadow: 0 0 20px rgba(255,45,85,0.55); }
-  :root[data-theme="dark"] .cat-ic, :root[data-theme="dark"] .suporte-hub-ic, :root[data-theme="dark"] .eq-card .eq-photo {
-    box-shadow: var(--shadow-sm), 0 0 0 1px rgba(0,229,255,0.15);
+  .cat-card.active, .eq-tile.active, .law-type-btn.active, .gr-chip.active {
+    box-shadow: 0 0 0 1.5px var(--accent), 0 0 24px var(--fx-glow-1);
   }
-  :root[data-theme="dark"] .cat-card, :root[data-theme="dark"] .suporte-hub-btn, :root[data-theme="dark"] .eq-tile,
-  :root[data-theme="dark"] .law-type-btn, :root[data-theme="dark"] .law-row, :root[data-theme="dark"] .gr-chip,
-  :root[data-theme="dark"] .eq-card, :root[data-theme="dark"] .suporte-link-card {
-    box-shadow: 0 0 0 1px rgba(0,229,255,0.06);
+  input:focus, textarea:focus,
+  .search-box-elevated:focus-within, #home-search-box:focus-within {
+    box-shadow: 0 0 0 3px var(--fx-glow-2) !important;
   }
-  :root[data-theme="dark"] .cat-card:hover, :root[data-theme="dark"] .suporte-hub-btn:hover, :root[data-theme="dark"] .eq-tile:hover,
-  :root[data-theme="dark"] .law-type-btn:hover, :root[data-theme="dark"] .law-row:hover, :root[data-theme="dark"] .eq-card:hover {
-    box-shadow: 0 0 0 1px rgba(0,229,255,0.35), 0 0 22px rgba(0,229,255,0.18);
-  }
-  :root[data-theme="dark"] .cat-card.active, :root[data-theme="dark"] .eq-tile.active, :root[data-theme="dark"] .law-type-btn.active,
-  :root[data-theme="dark"] .gr-chip.active {
-    box-shadow: 0 0 0 1px var(--accent), 0 0 20px rgba(255,45,85,0.45);
-  }
-  :root[data-theme="dark"] input:focus, :root[data-theme="dark"] textarea:focus,
-  :root[data-theme="dark"] .search-box-elevated:focus-within, :root[data-theme="dark"] #home-search-box:focus-within {
-    box-shadow: 0 0 0 3px rgba(0,229,255,0.22) !important;
-  }
-  :root[data-theme="dark"] ::selection { background: rgba(255,45,85,0.35); color: #fff; }
+  ::selection { background: var(--fx-glow-1); color: #fff; }
 
-  /* Fundo "constelação" da tela inicial (Márcio, 29/12) — fica atrás do selo e do quadro de vidro */
+  /* Fundo "constelação" sitewide (Márcio, 29/12-2) — fixo atrás de todas as abas */
   #stage-constelacao {
-    position: absolute; inset: 0; width: 100%; height: 100%; display: block;
-    pointer-events: none; z-index: 0; opacity: 0; transition: opacity .4s ease;
+    position: fixed; inset: 0; width: 100vw; height: 100vh; display: block;
+    pointer-events: none; z-index: -1;
   }
-  :root[data-theme="dark"] #stage-constelacao { opacity: 1; }
   .selo-wrap { z-index: 1; perspective: 900px; }
 
   /* Selo com profundidade por toque/perspectiva, sem o mosaico de triângulos (Márcio, 29/12) */
-  :root[data-theme="dark"] .selo-wrap::before {
+  .selo-wrap::before {
     content: ''; position: absolute; inset: -8%; border-radius: 50%;
-    background: radial-gradient(circle, rgba(0,229,255,0.16), transparent 70%);
+    background: radial-gradient(circle, var(--fx-glow-2), transparent 70%);
     filter: blur(20px); z-index: -1;
+    transition: opacity .25s ease; opacity: .7;
   }
-  :root[data-theme="dark"] .selo-img {
-    transition: transform .25s ease-out, filter .25s ease;
-    filter: drop-shadow(0 20px 36px rgba(0,0,0,0.65)) drop-shadow(0 0 40px rgba(255,45,85,0.2));
+  .selo-wrap:hover::before { opacity: 1; transform: scale(1.08); }
+  .selo-img {
+    transition: transform .22s ease-out, filter .22s ease;
+    filter: drop-shadow(0 20px 36px rgba(0,0,0,0.5)) drop-shadow(0 0 32px var(--fx-glow-1));
     transform-style: preserve-3d;
     will-change: transform;
   }
+  .selo-wrap:hover .selo-img {
+    filter: drop-shadow(0 26px 46px rgba(0,0,0,0.55)) drop-shadow(0 0 54px var(--fx-glow-1)) drop-shadow(0 0 80px var(--fx-glow-2));
+  }
 
-  /* Ícones com roupagem tecnológica — mesmos ícones, moldura hexagonal com brilho neon (Márcio, 29/12) */
-  :root[data-theme="dark"] .cat-ic, :root[data-theme="dark"] .suporte-hub-ic {
-    background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(0,0,0,0.3));
-    border: 1.5px solid var(--ic-fg, var(--accent-2));
-    box-shadow: 0 0 14px var(--ic-fg, var(--accent-2)), inset 0 0 12px rgba(255,255,255,0.05);
+  /* Ícones com roupagem tecnológica — mesmos ícones, moldura hexagonal com brilho neon bem destacado (Márcio, 29/12 e 29/12-2) */
+  .cat-ic, .suporte-hub-ic {
+    background: linear-gradient(160deg, var(--ic-tile-bg-1), var(--ic-tile-bg-2));
+    border: 2px solid var(--ic-fg, var(--accent-2));
+    box-shadow: 0 0 20px var(--ic-fg, var(--accent-2)), 0 0 6px var(--ic-fg, var(--accent-2)), inset 0 0 14px rgba(255,255,255,0.08);
     clip-path: polygon(16% 0%, 84% 0%, 100% 16%, 100% 84%, 84% 100%, 16% 100%, 0% 84%, 0% 16%);
   }
-  :root[data-theme="dark"] .cat-ic svg, :root[data-theme="dark"] .suporte-hub-ic svg {
-    stroke-width: 1.3; filter: drop-shadow(0 0 3px currentColor);
+  .cat-ic svg, .suporte-hub-ic svg {
+    stroke-width: 1.5; filter: drop-shadow(0 0 4px currentColor);
   }
-  :root[data-theme="dark"] .cat-card.active .cat-ic {
-    background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(0,0,0,0.35));
+  .cat-card.active .cat-ic {
+    background: linear-gradient(160deg, var(--ic-tile-bg-1), var(--ic-tile-bg-2));
     border-color: var(--accent); color: var(--accent);
-    box-shadow: 0 0 20px var(--accent), inset 0 0 14px rgba(255,255,255,0.08);
+    box-shadow: 0 0 26px var(--accent), 0 0 8px var(--accent), inset 0 0 16px rgba(255,255,255,0.1);
   }
 
   /* FAQ */
@@ -1024,6 +1028,7 @@
 </style>
 </head>
 <body>
+<canvas id="stage-constelacao" aria-hidden="true"></canvas>
 
 <header class="global-topbar" id="global-topbar">
   <div class="gt-menu-wrap">
@@ -1057,7 +1062,6 @@
       <!-- VIEW: INÍCIO — selo da SCCP em triângulos 3D ao fundo + quadro de vidro -->
       <div class="view active" id="view-inicio">
         <section class="stage" id="stage">
-          <canvas id="stage-constelacao" aria-hidden="true"></canvas>
           <div class="selo-wrap" id="selo-wrap">
             <img class="selo-img" id="stage-fallback" alt="Selo da SCCP">
             <canvas class="stage-3d" id="stage-3d" aria-hidden="true"></canvas>
@@ -3838,36 +3842,48 @@
   // Reserva da tela inicial: o selo estático (mesma imagem da barra), caso o 3D não carregue.
   document.getElementById('stage-fallback').src = 'assets/selo-carimbo.png';
 
-  // Profundidade do selo por toque/mouse (preview futurista, Márcio 29/12) — sem triângulos,
-  // só uma leve inclinação 3D via CSS, reagindo à posição do ponteiro.
+  // Profundidade do selo por toque/mouse (preview futurista, Márcio 29/12 e 29/12-2) — sem
+  // triângulos, inclinação 3D via CSS reagindo ao ponteiro, com mais ênfase ao passar por cima.
+  window.SELO_HOVER = false;
   (function tiltSelo() {
     const wrap = document.getElementById('selo-wrap');
     const img = document.getElementById('stage-fallback');
     if (!wrap || !img || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const maxTilt = 14;
+    const maxTilt = 22;
+    wrap.addEventListener('mouseenter', () => { window.SELO_HOVER = true; });
     wrap.addEventListener('mousemove', (e) => {
       const r = wrap.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width - 0.5;
       const py = (e.clientY - r.top) / r.height - 0.5;
-      img.style.transform = 'rotateX(' + (-py * maxTilt).toFixed(2) + 'deg) rotateY(' + (px * maxTilt).toFixed(2) + 'deg) scale(1.04)';
+      img.style.transform = 'rotateX(' + (-py * maxTilt).toFixed(2) + 'deg) rotateY(' + (px * maxTilt).toFixed(2) + 'deg) scale(1.1)';
     });
-    wrap.addEventListener('mouseleave', () => { img.style.transform = ''; });
+    wrap.addEventListener('mouseleave', () => { img.style.transform = ''; window.SELO_HOVER = false; });
   })();
 
-  // Fundo "constelação" da tela inicial (preview futurista, Márcio 29/12) — pontos que se
-  // ligam quando próximos e reagem ao ponteiro, atrás do selo e do quadro de vidro.
+  // Fundo "constelação" de TODAS as abas (preview futurista, Márcio 29/12-2) — fixo atrás de
+  // tudo, pontos que se ligam quando próximos e reagem mais forte perto do ponteiro e do selo;
+  // funciona nos dois temas (cores lidas das variáveis CSS, atualizadas ao trocar de tema).
   (function constelacao() {
     const canvas = document.getElementById('stage-constelacao');
-    const stageEl2 = document.getElementById('stage');
-    if (!canvas || !stageEl2) return;
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
     const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), pontos = [];
-    const N = 70, LIGACAO_D = 140, MOUSE_R = 150;
+    const N = 60, LIGACAO_D = 150;
     const mouse = { x: null, y: null };
+    let cores = {};
 
+    function lerCores() {
+      const cs = getComputedStyle(document.documentElement);
+      cores = {
+        bg: cs.getPropertyValue('--bg').trim() || '#05070d',
+        ponto: cs.getPropertyValue('--ink-secondary').trim() || '#93abd4',
+        linha: cs.getPropertyValue('--accent-2').trim() || '#00e5ff',
+        mouseLinha: cs.getPropertyValue('--accent').trim() || '#ff2d55',
+      };
+    }
     function dimensionar() {
-      w = stageEl2.clientWidth; h = stageEl2.clientHeight;
+      w = window.innerWidth; h = window.innerHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -3875,11 +3891,22 @@
     function criarPontos() {
       pontos = Array.from({ length: N }, () => ({
         x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+        vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22,
       }));
     }
+    function hexParaRgb(hex) {
+      hex = hex.replace('#', '');
+      if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+      const n = parseInt(hex, 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
     function passo() {
-      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = cores.bg;
+      ctx.fillRect(0, 0, w, h);
+      const emFocoNoSelo = window.SELO_HOVER;
+      const mouseR = emFocoNoSelo ? 260 : 150;
+      const [mr, mg, mb] = hexParaRgb(cores.mouseLinha);
+      const [lr, lg, lb] = hexParaRgb(cores.linha);
       pontos.forEach(p => {
         p.x += p.vx; p.y += p.vy;
         if (p.x < 0 || p.x > w) p.vx *= -1;
@@ -3890,35 +3917,37 @@
           const a = pontos[i], b = pontos[j];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < LIGACAO_D) {
-            ctx.strokeStyle = 'rgba(0,229,255,' + (0.16 * (1 - d / LIGACAO_D)).toFixed(3) + ')';
+            ctx.strokeStyle = 'rgba(' + lr + ',' + lg + ',' + lb + ',' + (0.18 * (1 - d / LIGACAO_D)).toFixed(3) + ')';
             ctx.lineWidth = 1;
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
         }
         if (mouse.x != null) {
           const d = Math.hypot(pontos[i].x - mouse.x, pontos[i].y - mouse.y);
-          if (d < MOUSE_R) {
-            ctx.strokeStyle = 'rgba(255,45,85,' + (0.45 * (1 - d / MOUSE_R)).toFixed(3) + ')';
-            ctx.lineWidth = 1.2;
+          if (d < mouseR) {
+            ctx.strokeStyle = 'rgba(' + mr + ',' + mg + ',' + mb + ',' + ((emFocoNoSelo ? 0.6 : 0.45) * (1 - d / mouseR)).toFixed(3) + ')';
+            ctx.lineWidth = emFocoNoSelo ? 1.6 : 1.2;
             ctx.beginPath(); ctx.moveTo(pontos[i].x, pontos[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
           }
         }
       }
       pontos.forEach(p => {
-        ctx.fillStyle = 'rgba(231,241,255,0.55)';
+        ctx.fillStyle = cores.ponto;
+        ctx.globalAlpha = 0.6;
         ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1;
       });
-      if (!reduzir) requestAnimationFrame(passo);
+      requestAnimationFrame(passo);
     }
-    stageEl2.addEventListener('mousemove', (e) => {
-      const r = stageEl2.getBoundingClientRect();
-      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
-    });
-    stageEl2.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+    document.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    document.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
     window.addEventListener('resize', dimensionar);
+    new MutationObserver(lerCores).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    lerCores();
     dimensionar();
     criarPontos();
-    passo();
+    if (reduzir) { ctx.fillStyle = cores.bg; ctx.fillRect(0, 0, w, h); }
+    else passo();
   })();
 </script>
 
